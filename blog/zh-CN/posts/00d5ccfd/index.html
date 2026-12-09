@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"><meta><title>Trim code extraction for MRAM ACIM - Project Geeker</title><link rel="manifest" href="/blog/zh-CN/manifest.json"><meta name="application-name" content="Project Geeker"><meta name="msapplication-TileImage" content="/assets/icons/favicon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Project Geeker"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="description" content="# 模拟存内计算 (ACIM) 中的信噪失真比 (SNDR) 深度解析"><meta property="og:type" content="article"><meta property="og:title" content="Trim code extraction for MRAM ACIM"><meta property="og:url" content="https://songchen.science/blog/zh-CN/posts/00d5ccfd/"><meta property="og:site_name" content="Project Geeker"><meta property="og:description" content="# 模拟存内计算 (ACIM) 中的信噪失真比 (SNDR) 深度解析"><meta property="og:locale" content="zh_CN"><meta property="og:image" content="https://songchen.science/blog/zh-CN/img/og_image.png"><meta property="article:published_time" content="2027-11-10T16:00:00.000Z"><meta property="article:modified_time" content="2026-12-09T02:00:06.791Z"><meta property="article:author" content="Song Chen"><meta property="article:tag" content="ACIM"><meta property="twitter:card" content="summary"><meta property="twitter:image:src" content="https://songchen.science/blog/zh-CN/img/og_image.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://songchen.science/blog/zh-CN/posts/00d5ccfd/"},"headline":"Trim code extraction for MRAM ACIM","image":["https://songchen.science/blog/zh-CN/img/og_image.png"],"datePublished":"2027-11-10T16:00:00.000Z","dateModified":"2026-12-09T02:00:06.791Z","author":{"@type":"Person","name":"Song Chen"},"publisher":{"@type":"Organization","name":"Project Geeker","logo":{"@type":"ImageObject","url":{"light":"/images/logo.png","dark":"/images/logo-dark.png"}}},"description":"# 模拟存内计算 (ACIM) 中的信噪失真比 (SNDR) 深度解析"}</script><link rel="canonical" href="https://songchen.science/blog/zh-CN/posts/00d5ccfd/"><link rel="alternate" href="/blog/zh-CN/atom.xml" title="Project Geeker" type="application/atom+xml"><link rel="icon" href="/blog/zh-CN/assets/icons/favicon.png"><link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.2/css/all.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.7.0/styles/atom-one-light.css"><link rel="stylesheet" href="/blog/zh-CN/css/default.css"><style>body>.footer,body>.navbar,body>.section{opacity:0}</style><!--!--><!--!--><!--!--><script src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" defer></script><meta name="follow.it-verification-code" content="uc2EwCtSW92aTx5KkxEk"><!-- hexo injector head_end start --><script>
+  (function () {
+      function switchTab() {
+          if (!location.hash) {
+            return;
+          }
+
+          const id = '#' + CSS.escape(location.hash.substring(1));
+          const $tabMenu = document.querySelector(`.tabs a[href="${id}"]`);
+          if (!$tabMenu) {
+            return;
+          }
+
+          const $tabMenuContainer = $tabMenu.parentElement.parentElement;
+          Array.from($tabMenuContainer.children).forEach($menu => $menu.classList.remove('is-active'));
+          Array.from($tabMenuContainer.querySelectorAll('a'))
+              .map($menu => document.getElementById($menu.getAttribute("href").substring(1)))
+              .forEach($content => $content.classList.add('is-hidden'));
+
+          if ($tabMenu) {
+              $tabMenu.parentElement.classList.add('is-active');
+          }
+          const $activeTab = document.querySelector(id);
+          if ($activeTab) {
+              $activeTab.classList.remove('is-hidden');
+          }
+      }
+      switchTab();
+      window.addEventListener('hashchange', switchTab, false);
+  })();
+  </script><!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"></head><body class="is-3-column"><script type="text/javascript" src="/js/imaegoo/night.js"></script><canvas id="universe"></canvas><nav class="navbar navbar-main"><div class="container navbar-container"><div class="navbar-brand justify-content-center"><a class="navbar-item navbar-logo" href="/blog/zh-CN/"><img class="logo-img" src="/blog/zh-CN/images/logo.png" alt="Project Geeker" height="28"><img class="logo-img-dark" src="/blog/zh-CN/images/logo-dark.png" alt="Project Geeker" height="28"></a></div><div class="navbar-menu"><div class="navbar-start"><a class="navbar-item" href="/blog/zh-CN/">首页</a><a class="navbar-item" href="/blog/zh-CN/archives/">时间轴</a><a class="navbar-item" href="/blog/zh-CN/categories/">分类</a><a class="navbar-item" href="/blog/zh-CN/tags/">标签</a><a class="navbar-item" href="/blog/zh-CN/blogroll/">友情链接</a><a class="navbar-item" href="/blog/zh-CN/guestbook/">留言板</a><a class="navbar-item" href="/blog/zh-CN/about/me">关于</a></div><div class="navbar-end"><a class="navbar-item is-hidden-tablet catalogue" title="目录" href="javascript:;"><i class="fas fa-list-ul"></i><span>  Catalogue</span></a><a class="navbar-item night" id="night-nav" title="Night Mode" href="javascript:;"><i class="fas fa-moon" id="night-icon"></i></a><a class="navbar-item" target="_blank" rel="noopener" title="画廊" href="/blog/zh-CN/gallery/"><i class="fas fa-images"></i></a><a class="navbar-item" target="_blank" rel="noopener" title="Download on GitHub" href="https://github.com/song-chen1"><i class="fab fa-github"></i></a><a class="navbar-item" target="_blank" rel="noopener" title="GoogleDrive" href="https://goindex.chen-song90.workers.dev"><i class="fab fa-google-drive"></i></a><a class="navbar-item" target="_blank" rel="noopener" title="iCloud" href="https://hitchhiker.azurewebsites.net"><i class="fas fa-cloud"></i></a><a class="navbar-item search" title="搜索" href="javascript:;"><i class="fas fa-search"></i></a><a class="navbar-item" href="https://songchen.science/blog/"> English</a></div></div></div></nav><section class="section"><div class="container"><div class="columns"><div class="column order-2 column-main is-8-tablet is-8-desktop is-6-widescreen"><div class="card"><article class="card-content article" role="article"><div class="article-meta is-size-7 is-uppercase level is-mobile"><div class="level-left"><span class="level-item"><time dateTime="2027-11-10T16:00:00.000Z" title="11/11/2027, 12:00:00 AM">2027-11-11</time>发表</span><span class="level-item"><time dateTime="2026-12-09T02:00:06.791Z" title="12/9/2026, 10:00:06 AM">2026-12-09</time>更新</span><span class="level-item"><a class="link-muted" href="/blog/zh-CN/categories/ACIM/">ACIM</a></span><span class="level-item">40 分钟读完 (大约5978个字)</span><span class="level-item leancloud_visitors" id="/blog/zh-CN/posts/00d5ccfd/" data-flag-title="Trim code extraction for MRAM ACIM"><i class="far fa-eye"></i>&nbsp;&nbsp;<span id="twikoo_visitors"><i class="fa fa-spinner fa-spin"></i></span>次访问</span></div></div><h1 class="title is-3 is-size-4-mobile">Trim code extraction for MRAM ACIM</h1><div class="content"><h2 id="Getting-trim-codes-from-ADC-codes-only"><a href="#Getting-trim-codes-from-ADC-codes-only" class="headerlink" title="Getting trim codes from ADC codes only"></a>Getting trim codes from ADC codes only</h2><p><strong>Core idea: use the ADC as a comparator (null detector) and the DAC as the measuring instrument.</strong></p>
+<p>The DAC already injects a known current into the SUM node. If you sweep the DAC code while holding the pattern fixed, the ADC output flips at the DAC code where V_ADC crosses a known threshold. That flip point tells you where the analog signal sits, in units of DAC codes. Your trim codes are also in DAC units, so you measure in the same unit you actuate, and the analog voltage is never needed.</p>
+<h3 id="Model-my-reading-of-your-diagram"><a href="#Model-my-reading-of-your-diagram" class="headerlink" title="Model (my reading of your diagram)"></a>Model (my reading of your diagram)</h3><p>For group g, in DAC-LSB units at the TIA input:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">x(A,N) = s·N + o_g + Σ A_i·o_i          (signal: per-match step s, group offset, per-row offsets)</span><br><span class="line">V_ADC  = G_g·D·(x + d)                  (d = DAC code, D = volts per DAC code)</span><br><span class="line">Threshold k (k=1..8, k=8 is the T8/hit8 comparator) at (k-0.5)·V_LSB</span><br></pre></td></tr></table></figure>
+
+<p>The ADC LSB expressed in DAC codes is L_g &#x3D; V_LSB&#x2F;(G_g·D). The DAC code T_k at which the output flips to ≥k is:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">T_k(pattern) = (k - 0.5)·L_g - x(pattern)</span><br></pre></td></tr></table></figure>
+
+<p>This matches your correction structure <code>b_g − C_g</code>, with b_g &#x3D; −o_g and H_i &#x3D; o_i. Every trim code becomes a difference of measured flip codes.</p>
+<h3 id="Procedure-per-group-g"><a href="#Procedure-per-group-g" class="headerlink" title="Procedure per group g"></a>Procedure per group g</h3><p><strong>0. Setup.</strong> Set H&#x3D;0 and sweep b_g directly as the DAC code (or use a DAC-override test mode). Keep the real timing (T1 to T3 settling), because settling error is part of the gain. To isolate group g, set the other groups’ activations to 0 and push their DAC code to saturate low so they read 0. This is only needed if you can’t read per-beat codes.</p>
+<p><strong>1. ADC LSB in DAC units.</strong> With any fixed pattern, find T_1…T_8:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">L_g = (T_8 − T_1)/7</span><br></pre></td></tr></table></figure>
+
+<p>The spacing of T_k also gives you the flash and T8 DNL&#x2F;INL for free.</p>
+<p><strong>2. Gain (PGA code).</strong> Use patterns with N &#x3D; 0 and N &#x3D; 8 (all eight rows activated with P-state weights):</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">s_g = (T_1(N=0) − T_1(N=8)) / 8</span><br><span class="line">r_g = s_g / L_g              (ideal = 1)</span><br><span class="line">G_g(new) = G_g / r_g         → round to the nearest PGA code</span><br></pre></td></tr></table></figure>
+
+<p>The unknown absolute DAC step D cancels in r_g, so only DAC linearity matters. Measuring N &#x3D; 0…8 and checking linearity also shows whether the sum compresses (IR drop, TIA nonlinearity).</p>
+<p><strong>3. Group offset.</strong> After setting the gain, re-measure L_g and then:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">b_g = T_1(A=0, N=0) − 0.5·L_g</span><br></pre></td></tr></table></figure>
+
+<p>This lands code 0 at the center of its bin. You can only see the 0→1 edge because the ADC clamps at 0, which is why T_1 is the reference. A least-squares fit over N &#x3D; 0…8 will spread the error better than a single point.</p>
+<p><strong>4. Per-row coefficients.</strong> Set all weights in the group to AP so N &#x3D; 0 and activate one row at a time (one-hot e_i):</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">H_i = T_1(A=0) − T_1(A=e_i)</span><br></pre></td></tr></table></figure>
+
+<p>Your C_g is 11-bit and rounded only once before the DAC, so store H_i with fractional bits. Sub-DAC-LSB precision then helps, because the rounding error doesn’t accumulate across 8 rows.</p>
+<p><strong>5. Verify additivity.</strong> Apply random patterns and check that <code>T_1(A) − T_1(0) + C_g(A) ≈ 0</code>. A systematic residual means the offsets aren’t additive. In that case add a second-order term or a small pattern-dependent table. Then run random patterns with the trim loaded and compare the per-beat code against the ideal N.</p>
+<h3 id="Getting-T-accurately"><a href="#Getting-T-accurately" class="headerlink" title="Getting T accurately"></a>Getting T accurately</h3><ul>
+<li><strong>S-curve fit:</strong> at each DAC code take M samples (about 32–128) and compute p(d) &#x3D; P(code ≥ k). Fit p &#x3D; Φ((d − T)&#x2F;σ). The 50% point is T, and the same fit gives σ. Noise acts as free dither, so T resolves finer than 1 DAC LSB.</li>
+<li><strong>Fast version:</strong> binary-search d on the majority vote of M samples, then refine with a few points around the transition.</li>
+<li>Cost is small: roughly 20 searches per group, 8 groups, about 10 steps and 64 reads each, so about 100k conversions.</li>
+</ul>
+<h3 id="Caveats"><a href="#Caveats" class="headerlink" title="Caveats"></a>Caveats</h3><ul>
+<li><strong>DAC INL is the accuracy floor of this method.</strong> Compare only nearby codes, or characterize the DAC once.</li>
+<li><strong>The T8&#x2F;hit8 comparator</strong> is separate from the flash, so check that T_8 − T_7 ≈ L_g. If not, fit the gain in a least-squares sense across thresholds.</li>
+<li><strong>If your table is also indexed by activation bit-plane</strong> (a_g), repeat the procedure per index.</li>
+<li><strong>Weight-dependent error:</strong> if the error differs for P and AP cells, a single H_i can only absorb one of them. Measure both and decide which the coefficient should model.</li>
+<li><strong>Drift:</strong> MRAM TMR and the TIA change with temperature, so re-run the quick check at temperature corners or keep a temperature-indexed table.</li>
+<li><strong>No DAC sweep access?</strong> Fall back to a statistical fit. Take many random patterns and fit all parameters (b_g, G_g, H_i, σ) by maximum likelihood on the quantized codes (an ordered-probit model), using noise as the dither. This is less direct but works with ADC codes alone.</li>
+</ul>
+<p>Can you read the per-beat code and hit8 for a single g, or only the accumulated 0–64 output? That decides whether step 0 needs the isolation trick. If you want, I can write a Python script that simulates this flow (S-curve fitting and trim extraction) so you can test it against your error model before tape-out.</p>
+<p>My colleague has come up with a new idea. He thinks that the error model can be optimized by testing the activation pattern, namely, he tries few patterns with higher IR drop, and then he tries few patterns with the lowest IR drop. after testing 8 patterns he finds the best trim code for gain and offset mode. (4bit for each mode)</p>
+<h2 id="Evaluating-the-8-pattern-trim-idea"><a href="#Evaluating-the-8-pattern-trim-idea" class="headerlink" title="Evaluating the 8-pattern trim idea"></a>Evaluating the 8-pattern trim idea</h2><p><strong>Your colleague’s idea is a sound one.</strong> It is a classic two-point (zero and full-scale) calibration, aimed at the dominant systematic error. IR drop shrinks the step per match as total current grows, so it looks like gain compression. At low current, IR drop is negligible, so what remains is mostly offset. The high-IR pattern pins down the gain trim and the low-IR pattern pins down the offset trim.</p>
+<p>It also matches the null-detector idea from before. Sweeping a trim code and watching where the ADC output changes is the same measurement as sweeping the DAC, except the trim is the sweep variable. The “best” code is the one that makes the ADC output correct, so you never need the analog voltage.</p>
+<h3 id="Making-it-work-with-ADC-codes-only"><a href="#Making-it-work-with-ADC-codes-only" class="headerlink" title="Making it work with ADC codes only"></a>Making it work with ADC codes only</h3><ol>
+<li><strong>Choose the best code from the middle of a window, not the first correct code.</strong> For each pattern, sweep the trim and record the range of codes that give the right ADC output. Take the center of the intersection across patterns. The window edges are the flip points, so you get sub-LSB accuracy even though the ADC only gives integers.</li>
+<li><strong>Don’t use N&#x3D;0 or N&#x3D;8 as the main reference patterns.</strong> The ADC clamps at 0 and at 8, so you only see one flip edge there. Use N≈1 for offset and N≈7 for gain, where both bin edges are visible. Keep N&#x3D;8 as a check on the T8&#x2F;hit8 comparator.</li>
+<li><strong>Offset and gain interact.</strong> Offset is injected before the PGA, so a gain change rescales the offset residual. Either brute-force the joint search (16×16 &#x3D; 256 combinations is small) or iterate: offset, then gain, then offset again.</li>
+<li><strong>Fix the order against H_i.</strong> Calibrate gain and offset with the H table off, or calibrate them first and then fit H_i. Otherwise the single-row low-IR patterns confound the two.</li>
+</ol>
+<h3 id="Suggested-8-patterns"><a href="#Suggested-8-patterns" class="headerlink" title="Suggested 8 patterns"></a>Suggested 8 patterns</h3><table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Pattern</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Low IR (offset) ×3</td>
+<td>N&#x3D;1 with the row nearest the ADC, N&#x3D;1 with the farthest row, N&#x3D;2. Only one column active.</td>
+</tr>
+<tr>
+<td>Mid IR (check) ×2</td>
+<td>N&#x3D;4, spread rows and contiguous rows</td>
+</tr>
+<tr>
+<td>High IR (gain) ×3</td>
+<td>N&#x3D;7, all W columns active, worst-position rows. Also N&#x3D;6 and N&#x3D;8.</td>
+</tr>
+</tbody></table>
+<p>The worst-position rows should come from your post-layout parasitic simulation, so run that before tape-out. Note that columns share the supply and ground rails, so the highest-IR pattern needs all columns on, not just all rows.</p>
+<h3 id="Risks-to-watch"><a href="#Risks-to-watch" class="headerlink" title="Risks to watch"></a>Risks to watch</h3><ul>
+<li><strong>Nonlinearity.</strong> Two endpoints give a chord fit, so the middle bows if IR drop is superlinear in current. Choose the trim that minimizes worst-case or RMS error across all 8 patterns, not zero error at the ends. This is why I added the mid-IR patterns.</li>
+<li><strong>Per-column mismatch.</strong> MTJ variation, TIA offset and PGA mismatch are not IR-drop-related. A global 4-bit trim will not fix them. If the trim is per column, each column gets only 8 quantized, noisy readings, so repeat and average.</li>
+<li><strong>Overfitting.</strong> Picking the best of 256 combinations on 8 patterns can overfit. Validate on about 100 random patterns not used in calibration, and score with the real metric (per-beat code error or network accuracy).</li>
+<li><strong>Trim range and step.</strong> At the top code the gain window is only about ±7% (0.5 LSB out of 7). A 4-bit gain trim therefore needs steps of about 2–3% or finer. For offset, aim for steps of 0.25 LSB or finer. Set the span from ±3σ of your simulated spread.</li>
+<li><strong>Per-g dependence.</strong> Group g corresponds to a physical row region, so the IR drop differs per g and the trims should be per g. If you can read per-beat codes, one pass of a pattern (8 beats) calibrates all 8 groups at once.</li>
+</ul>
+<h3 id="How-it-compares-with-my-earlier-method"><a href="#How-it-compares-with-my-earlier-method" class="headerlink" title="How it compares with my earlier method"></a>How it compares with my earlier method</h3><table>
+<thead>
+<tr>
+<th></th>
+<th>8-pattern trim</th>
+<th>Flip-point extraction</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Measurements</td>
+<td>Very few</td>
+<td>More</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Directly the 4+4-bit codes</td>
+<td>Physical parameters (L_g, s_g, o_g, H_i)</td>
+</tr>
+<tr>
+<td>Diagnoses nonidealities</td>
+<td>No</td>
+<td>Yes (INL, additivity, T8)</td>
+</tr>
+<tr>
+<td>Best use</td>
+<td>Production test</td>
+<td>Characterization</td>
+</tr>
+</tbody></table>
+<p>I would use both. Run the full extraction on a few sample chips to learn how the trims map to physical parameters, and check that the 8-pattern result lands close to the optimum. Then use only the 8 patterns in production.</p>
+<p>One question decides a lot: is the 4+4-bit trim per group g, per column, or global?</p>
+<p>If you’d like, I can write a Python simulation of your error model with IR drop, run the 8-pattern search against random validation patterns, and show how much accuracy the two-point trim leaves on the table.</p>
+<p>what is T_1…T_8 here would you please explain</p>
+<h2 id="What-T-1…T-8-mean"><a href="#What-T-1…T-8-mean" class="headerlink" title="What T_1…T_8 mean"></a>What T_1…T_8 mean</h2><p><strong>T_k is a DAC code, not a voltage or a time.</strong> It is the DAC code at which the ADC output first changes to “k or higher”.</p>
+<h3 id="Step-1-the-ADC-has-8-decision-thresholds"><a href="#Step-1-the-ADC-has-8-decision-thresholds" class="headerlink" title="Step 1: the ADC has 8 decision thresholds"></a>Step 1: the ADC has 8 decision thresholds</h3><p>In your diagram the ADC output is 0…8:</p>
+<ul>
+<li>The 3-bit Flash gives <code>code[2:0]</code>, which is 0…7, using 7 thresholds at 0.5, 1.5, …, 6.5 LSB.</li>
+<li>The T8 comparator (<code>hit8</code>) adds the 8th threshold at 7.5 LSB, deciding 7 vs 8.</li>
+</ul>
+<p>So there are 8 thresholds in total, one for each output step 0→1, 1→2, …, 7→8:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">output:    0    |    1    |    2    | ... |    7    |    8</span><br><span class="line">threshold:     T_1       T_2       T_3 ... T_7       T_8</span><br><span class="line"> (ideal)      0.5       1.5       2.5      6.5      7.5   (in ADC LSB)</span><br></pre></td></tr></table></figure>
+
+<p>Your table shows this: j&#x3D;7 gives code&#x3D;111, hit8&#x3D;0, and j&#x3D;8 gives code&#x3D;111, hit8&#x3D;1.</p>
+<h3 id="Step-2-we-can’t-see-the-analog-voltage-so-we-move-it"><a href="#Step-2-we-can’t-see-the-analog-voltage-so-we-move-it" class="headerlink" title="Step 2: we can’t see the analog voltage, so we move it"></a>Step 2: we can’t see the analog voltage, so we move it</h3><p>Hold the activation and weight pattern fixed. The signal at the SUM node is then a fixed unknown x (in DAC-LSB units). The DAC adds a known amount d on top of it, and the ADC output rises as d increases:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">ADC output</span><br><span class="line"> 8 |                              ┌────</span><br><span class="line"> 7 |                          ┌───┘</span><br><span class="line"> . |                       ...</span><br><span class="line"> 2 |              ┌───────┘</span><br><span class="line"> 1 |       ┌──────┘</span><br><span class="line"> 0 |───────┘</span><br><span class="line">   └──────┬───────┬───────┬──────────  DAC code d</span><br><span class="line">         T_1     T_2     T_3 ...</span><br></pre></td></tr></table></figure>
+
+<p>Each flip point on the d axis is one T_k. You sweep d, read the ADC code and <code>hit8</code>, and write down the d where the output first reaches 1, then 2, and so on up to 8.</p>
+<h3 id="Step-3-what-T-k-tells-you"><a href="#Step-3-what-T-k-tells-you" class="headerlink" title="Step 3: what T_k tells you"></a>Step 3: what T_k tells you</h3><p>The output reaches ≥k when <code>x + d ≥ (k − 0.5)·L_g</code>, so:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">T_k = (k − 0.5)·L_g − x</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li><code>L_g</code> is the ADC LSB expressed in DAC codes.</li>
+<li><code>x</code> is the unknown signal of the pattern, also in DAC codes.</li>
+</ul>
+<p>Two quantities fall out of this:</p>
+<ul>
+<li><strong>Spacing of T_k gives the gain.</strong> T_k and T_{k+1} differ by exactly L_g, and x cancels. So <code>L_g = (T_8 − T_1)/7</code>. Uneven spacing means ADC or T8 DNL&#x2F;INL.</li>
+<li><strong>Position of T_k gives the signal.</strong> If you change the pattern, the whole T_k ladder shifts by the change in x. Comparing T_1 between two patterns gives their difference in signal, with no analog measurement.</li>
+</ul>
+<h3 id="Example"><a href="#Example" class="headerlink" title="Example"></a>Example</h3><p>Suppose L_g &#x3D; 4 DAC codes and a pattern has x &#x3D; 5:</p>
+<table>
+<thead>
+<tr>
+<th>k</th>
+<th>T_k &#x3D; (k−0.5)·4 − 5</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>−3</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>5</td>
+</tr>
+<tr>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr>
+<td>8</td>
+<td>25</td>
+</tr>
+</tbody></table>
+<p>Then L_g &#x3D; (25 − (−3))&#x2F;7 &#x3D; 4 ✓. If you change to a pattern with x &#x3D; 3, every T_k moves up by 2. This is how I measure <code>s_g</code> and <code>H_i</code> in the earlier procedure: they are shifts of T_1 between patterns.</p>
+<h3 id="Practical-notes"><a href="#Practical-notes" class="headerlink" title="Practical notes"></a>Practical notes</h3><ul>
+<li><strong>Naming clash:</strong> T_k here is not the timing T0…T3 in your waveform, and not the “T8” comparator box itself. Only T_8 (k&#x3D;8) corresponds to that comparator’s threshold. Call it something like <code>θ_k</code> or <code>DAC_flip[k]</code> in your notes if the clash confuses people.</li>
+<li><strong>DAC range:</strong> to see all 8 flips, the DAC must span about 8·L_g. If it covers less, use only the thresholds you can reach (for example T_1…T_4) and compute L_g from those.</li>
+<li><strong>Noise:</strong> with noise, each flip is a probability ramp, not a sharp edge. Define T_k as the d where P(output ≥ k) &#x3D; 50%, found by repeating reads or fitting the S-curve.</li>
+<li><strong>Your colleague’s 8-pattern method</strong> doesn’t need T_k explicitly. Sweeping the trim code plays the same role as sweeping d, and “window edges” there are the same flip points.</li>
+</ul>
+<p>Would you like a small Python example that simulates a noisy ADC, sweeps d, and extracts T_1…T_8 and L_g?</p>
+<p>what does k here mean?</p>
+<h2 id="What-k-means"><a href="#What-k-means" class="headerlink" title="What k means"></a>What k means</h2><p><strong>k is just a counter for the ADC’s decision thresholds.</strong> It is an integer from 1 to 8, and threshold k is the one that separates output k−1 from output k.</p>
+<table>
+<thead>
+<tr>
+<th>k</th>
+<th>Decision it makes</th>
+<th>Ideal position (ADC LSB)</th>
+<th>Hardware</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>is the output 0 or ≥1?</td>
+<td>0.5</td>
+<td>Flash</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1 or ≥2?</td>
+<td>1.5</td>
+<td>Flash</td>
+</tr>
+<tr>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>Flash</td>
+</tr>
+<tr>
+<td>7</td>
+<td>6 or ≥7?</td>
+<td>6.5</td>
+<td>Flash</td>
+</tr>
+<tr>
+<td>8</td>
+<td>7 or 8?</td>
+<td>7.5</td>
+<td>T8 &#x2F; hit8 comparator</td>
+</tr>
+</tbody></table>
+<h3 id="Why-k-−-0-5"><a href="#Why-k-−-0-5" class="headerlink" title="Why (k − 0.5)?"></a>Why (k − 0.5)?</h3><p>An ADC rounds to the nearest integer, so the boundary between output k−1 and output k sits halfway, at k−0.5 LSB. For example, the boundary between 0 and 1 is at 0.5 LSB, and the boundary between 7 and 8 is at 7.5 LSB (the 7.5 LSB in your diagram’s T8 box).</p>
+<p>So in <code>T_k = (k − 0.5)·L_g − x</code>, k selects which of the 8 boundaries you are looking at. T_1 is the DAC code where the output first becomes 1 or more, and T_8 is the DAC code where it first becomes 8.</p>
+<h3 id="What-k-is-not"><a href="#What-k-is-not" class="headerlink" title="What k is not"></a>What k is not</h3><ul>
+<li><strong>Not the “K” in K8 or K64.</strong> That K is the number of accumulated rows per beat (8) or per full plane (64). It’s a different quantity that happens to share the letter.</li>
+<li><strong>Not j.</strong> In your table, j is the true match count of a pattern (0 to 8), which is the input to the ADC. k is the index of a threshold inside the ADC. Ideally the output equals j, and it flips from k−1 to k when j crosses k−0.5.</li>
+<li><strong>Not g.</strong> g is the row-window group (0 to 7). k has nothing to do with the rows.</li>
+</ul>
+<h3 id="Quick-example"><a href="#Quick-example" class="headerlink" title="Quick example"></a>Quick example</h3><p>If a pattern’s true analog value x lands exactly at j &#x3D; 3 LSB, the ADC outputs 3. Thresholds k &#x3D; 1, 2, 3 have already been passed (at 0.5, 1.5, 2.5), and k &#x3D; 4 (at 3.5) has not. That is why the output is 3.</p>
+<p>When I sweep the DAC code d, I’m effectively sliding x past each threshold in turn. Each k gives one flip point T_k.</p>
+<p>and what does x here mean?</p>
+<h2 id="What-x-means"><a href="#What-x-means" class="headerlink" title="What x means"></a>What x means</h2><p><strong>x is the analog signal your array produces for one fixed pattern, before the DAC adds anything, measured in DAC codes.</strong> It is the quantity you cannot see directly, because you only get ADC codes.</p>
+<h3 id="Where-it-sits-in-the-circuit"><a href="#Where-it-sits-in-the-circuit" class="headerlink" title="Where it sits in the circuit"></a>Where it sits in the circuit</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">Data/AP currents ─► SUM ─► TIA ─► PGA ─► ADC</span><br><span class="line">                     ▲</span><br><span class="line">                  DAC current (d)</span><br></pre></td></tr></table></figure>
+
+<p>At the SUM node, two things are added:</p>
+<ul>
+<li>the current from the array (activation and weight pattern, plus all the imperfections), which is <strong>x</strong></li>
+<li>the current from the DAC, which is <strong>d</strong>, the known part you control</li>
+</ul>
+<p>The ADC sees roughly <code>G_g·D·(x + d)</code>. The ADC flips when <code>x + d</code> reaches <code>(k − 0.5)·L_g</code>, which is why <code>T_k = (k − 0.5)·L_g − x</code>.</p>
+<h3 id="What-x-is-made-of"><a href="#What-x-is-made-of" class="headerlink" title="What x is made of"></a>What x is made of</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">x = s·N  +  o_g  +  Σ A_i·o_i</span><br><span class="line">    │        │        └─ per-row offsets (what your H_i table corrects)</span><br><span class="line">    │        └─ group offset (TIA/PGA offset, leakage; what b_g corrects)</span><br><span class="line">    └─ signal from N matched cells, step s per match (gain error, IR drop shrinks s)</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li><strong>N</strong> is the number of matched cells for the pattern, which is the true count j.</li>
+<li><strong>s</strong> is the actual step per match. Ideally s &#x3D; L_g, and IR drop makes it smaller.</li>
+<li><strong>o_g and o_i</strong> are offsets that exist even when nothing matches.</li>
+</ul>
+<p>So x is the true match count turned into an analog amount, plus all the errors. For a perfect chip, x &#x3D; N·L_g, and with d &#x3D; 0 the ADC outputs N.</p>
+<h3 id="Properties-of-x"><a href="#Properties-of-x" class="headerlink" title="Properties of x"></a>Properties of x</h3><ul>
+<li><strong>It depends only on the pattern.</strong> Same activation and weights give the same x, with noise as a small random wobble. Change the pattern and x changes.</li>
+<li><strong>It never changes during a DAC sweep.</strong> Only d moves, so you slide x + d past the thresholds. That is why the T_k ladder shifts by exactly the change in x when you change patterns.</li>
+<li><strong>Its absolute value is unknown, but differences are measurable.</strong> Shifts in T_1 between two patterns give the difference of their x values in DAC codes. That is how <code>s_g</code> and <code>H_i</code> come out of the procedure.</li>
+</ul>
+<h3 id="Units"><a href="#Units" class="headerlink" title="Units"></a>Units</h3><p>x is in DAC codes in the formula <code>T_k = (k − 0.5)·L_g − x</code>. You can also express it in ADC LSB by dividing by L_g, so <code>x_ADC = x / L_g</code>. In my last message I wrote “x lands exactly at j &#x3D; 3 LSB”, which used ADC LSB units. In DAC codes that same case is x &#x3D; 3·L_g.</p>
+<h3 id="Tiny-example"><a href="#Tiny-example" class="headerlink" title="Tiny example"></a>Tiny example</h3><p>Take L_g &#x3D; 4 DAC codes and a pattern with N &#x3D; 2.</p>
+<ul>
+<li>Ideal chip: x &#x3D; 2 × 4 &#x3D; 8, and with d &#x3D; 0 the ADC outputs 2.</li>
+<li>Real chip: x &#x3D; 2 × 3.6 + 1.5 &#x3D; 8.7, because the step is 10% small (IR drop) and there is a +1.5 offset. The ADC still outputs 2 at d &#x3D; 0, but it will be wrong for other patterns, because the error is not the same everywhere.</li>
+</ul>
+<p>The trim’s job is to choose gain and offset so that x + d is as close as possible to N·L_g across all patterns.</p>
+<p>say if the weight pattern can be known in advance and can be fixed in the model then how would you get the trim code by using the above method?</p>
+<h2 id="Trim-codes-when-the-weights-are-known-and-fixed"><a href="#Trim-codes-when-the-weights-are-known-and-fixed" class="headerlink" title="Trim codes when the weights are known and fixed"></a>Trim codes when the weights are known and fixed</h2><p><strong>Known weights give you the target for free.</strong> For any activation pattern A, you can compute the ideal match count N(A) in software. Now you only vary the activations, and the trim is fitted to the weights you will actually deploy, not to a generic worst case.</p>
+<h3 id="What-changes-compared-with-before"><a href="#What-changes-compared-with-before" class="headerlink" title="What changes compared with before"></a>What changes compared with before</h3><table>
+<thead>
+<tr>
+<th>Before (weights free)</th>
+<th>Now (weights fixed)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Needed all-AP or all-P weights to force N&#x3D;0 or N&#x3D;8</td>
+<td>N comes from the known weights, so any pattern works as a reference</td>
+</tr>
+<tr>
+<td>Pattern designed to control N</td>
+<td>Pattern chosen from reachable N, 0 … N_max(g, column)</td>
+</tr>
+<tr>
+<td>P and AP error could conflict in one H_i</td>
+<td>Only the stored state matters, so no conflict</td>
+</tr>
+<tr>
+<td>Worst-case IR drop was a guess</td>
+<td>IR drop is a deterministic function of A and W</td>
+</tr>
+</tbody></table>
+<p>N_max is the number of conducting or matching cells in that window and column. A sparse column may never reach N&#x3D;7, so use the highest N it can reach. That is also the worst case that column will ever see.</p>
+<h3 id="Why-you-still-need-a-sweep"><a href="#Why-you-still-need-a-sweep" class="headerlink" title="Why you still need a sweep"></a>Why you still need a sweep</h3><p>For an integer N, the ideal signal sits at the center of the ADC bin. The ADC then outputs N for any small gain or offset error, so a single read hides errors up to ±0.5 LSB. To see finer errors, push x toward a threshold by sweeping the trim code (or the DAC override d) and record where the output flips, as with T_1 earlier.</p>
+<h3 id="Procedure-per-group-g-and-per-column-if-the-trim-is-per-column"><a href="#Procedure-per-group-g-and-per-column-if-the-trim-is-per-column" class="headerlink" title="Procedure per group g (and per column if the trim is per column)"></a>Procedure per group g (and per column if the trim is per column)</h3><p><strong>1. Build the pattern set in software and compute N for each.</strong></p>
+<p>Example window with stored weights <code>[1,1,0,1,0,0,1,1]</code>, so N_max &#x3D; 5:</p>
+<table>
+<thead>
+<tr>
+<th>Pattern A</th>
+<th>Active rows</th>
+<th>N</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>00100000</td>
+<td>only an AP row</td>
+<td>0</td>
+<td>offset &#x2F; leakage</td>
+</tr>
+<tr>
+<td>10000000</td>
+<td>one matched row</td>
+<td>1</td>
+<td>offset, bin edges visible</td>
+</tr>
+<tr>
+<td>11010011</td>
+<td>only the matched rows</td>
+<td>5</td>
+<td>gain, lower current</td>
+</tr>
+<tr>
+<td>11111111</td>
+<td>all rows</td>
+<td>5</td>
+<td>gain, highest current (IR-drop worst case)</td>
+</tr>
+</tbody></table>
+<p>The last two have the same N but different total current. If their T_1 differs, the difference comes from IR drop or AP leakage, not gain.</p>
+<p><strong>2. Measure T_1 for each pattern.</strong> Sweep the trim or DAC code, take about 32–128 reads per point, and use the 50% point. This is the flip point where the output first becomes 1 (or N for a high-N pattern, using T_N).</p>
+<p><strong>3. Regress T_1 against the known N.</strong></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">T_1(A) = 0.5·L_g − s_g·N(A) − o_g</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>The slope gives the real step s_g, so the gain ratio is r_g &#x3D; s_g &#x2F; L_g and the new gain code is G_g &#x2F; r_g, rounded to the nearest PGA code.</li>
+<li>The intercept gives the offset, which sets the offset code.</li>
+</ul>
+<p>You have 4–8 points instead of 2, so you also see the curvature that IR drop creates.</p>
+<p><strong>4. (Optional) Per-row coefficients H_i.</strong> Regress T_1 on random A with known N:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">T_1(A) = c0 − Σ A_i·e_i</span><br></pre></td></tr></table></figure>
+
+<p>Here e_i is the net error of row i for its stored weight state. You don’t need to separate “gain error” from “offset error” per cell, because the correction only needs the net effect. This only works if the weights differ across rows. If they are all identical, only the sum of the two effects is identifiable, which is still enough.</p>
+<p><strong>5. Validate on real data.</strong> Load the 4+4-bit trim, run held-out real activation samples, and compare the chip output with the software result. Score with the real metric (per-beat code error or network accuracy), not just the fit error.</p>
+<h3 id="Cheaper-alternative-direct-search"><a href="#Cheaper-alternative-direct-search" class="headerlink" title="Cheaper alternative: direct search"></a>Cheaper alternative: direct search</h3><p>You can skip the regression and use your colleague’s idea. For each of the 16 × 16 &#x3D; 256 (gain, offset) codes, run the calibration set. Because N is known, the error is the ADC code minus N, and you pick the minimum RMS or the best accuracy. The window-center trick still applies: among codes with equal score, choose the middle of the plateau.</p>
+<h3 id="Caveats-1"><a href="#Caveats-1" class="headerlink" title="Caveats"></a>Caveats</h3><ul>
+<li><strong>The trim is tied to this weight set.</strong> If several layers are mapped to the same array in turn, each mapping needs its own trim, reloaded per layer. If the 4+4 bits are global to the macro, you must compromise across layers.</li>
+<li><strong>Calibrate on realistic activations.</strong> Real activations are usually sparse, so the typical IR drop is much lower than the worst case. Calibrating only at the high-IR extreme will over-correct the gain. Mix a few extremes with many typical samples, and weight them by how often they occur.</li>
+<li><strong>Overfitting.</strong> Hold out some data that the calibration never saw.</li>
+<li><strong>Read-out.</strong> If you only get the accumulated 0–64 output, you can’t see individual beats. Zero the activations of the other groups, or calibrate against the accumulated sum.</li>
+<li><strong>Pre-silicon head start.</strong> With W fixed, you can run your post-layout IR-drop model on exactly these patterns and predict the trim codes before tape-out. The chip measurement then only refines them.</li>
+</ul>
+<p>One question decides the setup: is the array loaded with one fixed weight set for the whole model, or are different layers time-multiplexed onto it? If you like, I can write a Python simulation for the fixed-weight flow: noisy ADC, IR-drop model, T_1 regression and the 256-code search.</p>
+<p>would you please show one example of the approach you are using?</p>
+<p>I’ll run a small simulation of the fixed-weight flow with a hidden chip model, so the numbers in the example come from an actual run.</p>
+<h2 id="Worked-example-one-group-one-column-fixed-weights"><a href="#Worked-example-one-group-one-column-fixed-weights" class="headerlink" title="Worked example: one group, one column, fixed weights"></a>Worked example: one group, one column, fixed weights</h2><p>I simulated a chip whose analog values are hidden, so the calibration code only sees ADC codes. The numbers below come from that run (<code>trim_example.py</code>).</p>
+<h3 id="Setup"><a href="#Setup" class="headerlink" title="Setup"></a>Setup</h3><ul>
+<li>Stored weights for the 8 rows: <code>W = 1,1,0,1,0,0,1,1</code>, so N_max &#x3D; 5. The ideal output for an activation pattern A is N &#x3D; Σ A_i·W_i.</li>
+<li>1 ADC LSB &#x3D; 20 DAC codes, so the ideal flip point (explained below) sits at d &#x3D; +10.</li>
+<li>Noise is 0.2 LSB rms.</li>
+<li>The hidden chip has IR-drop compression and a positive offset. The engineer never sees this.</li>
+<li>The trim codes are known from your design: gain code 8 &#x3D; ×1.00 with 2% per code, offset code 8 &#x3D; 0 with 0.05 LSB per code.</li>
+</ul>
+<h3 id="Step-1-choose-8-patterns-and-compute-N-in-software"><a href="#Step-1-choose-8-patterns-and-compute-N-in-software" class="headerlink" title="Step 1: choose 8 patterns and compute N in software"></a>Step 1: choose 8 patterns and compute N in software</h3><table>
+<thead>
+<tr>
+<th>Pattern (rows 0 to 7)</th>
+<th>N</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>00100000</td>
+<td>0</td>
+</tr>
+<tr>
+<td>10000000</td>
+<td>1</td>
+</tr>
+<tr>
+<td>00010000</td>
+<td>1</td>
+</tr>
+<tr>
+<td>11000000</td>
+<td>2</td>
+</tr>
+<tr>
+<td>11010000</td>
+<td>3</td>
+</tr>
+<tr>
+<td>11010001</td>
+<td>4</td>
+</tr>
+<tr>
+<td>11010011</td>
+<td>5</td>
+</tr>
+<tr>
+<td>11111111</td>
+<td>5</td>
+</tr>
+</tbody></table>
+<h3 id="Step-2-measure-one-flip-point-per-pattern"><a href="#Step-2-measure-one-flip-point-per-pattern" class="headerlink" title="Step 2: measure one flip point per pattern"></a>Step 2: measure one flip point per pattern</h3><p>Hold a pattern fixed and sweep the DAC override d. At each d, read the ADC 100 times and record how often the output is N+1 or higher. Fit an S-curve, and take d* where the probability is 50%.</p>
+<p>On an ideal chip, x &#x3D; N·20, so the output reaches N+1 when d &#x3D; +10 (half an LSB). If d* comes out lower, the chip’s signal is too high by 10 − d*. This is the T_{N+1} from earlier, shifted to a convenient range.</p>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>N</th>
+<th>Measured d*</th>
+<th>Error e &#x3D; 10 − d*</th>
+<th>e in LSB</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>00100000</td>
+<td>0</td>
+<td>5.78</td>
+<td>+4.22</td>
+<td>+0.21</td>
+</tr>
+<tr>
+<td>10000000</td>
+<td>1</td>
+<td>6.98</td>
+<td>+3.02</td>
+<td>+0.15</td>
+</tr>
+<tr>
+<td>00010000</td>
+<td>1</td>
+<td>6.89</td>
+<td>+3.11</td>
+<td>+0.16</td>
+</tr>
+<tr>
+<td>11000000</td>
+<td>2</td>
+<td>8.83</td>
+<td>+1.17</td>
+<td>+0.06</td>
+</tr>
+<tr>
+<td>11010000</td>
+<td>3</td>
+<td>10.42</td>
+<td>−0.42</td>
+<td>−0.02</td>
+</tr>
+<tr>
+<td>11010001</td>
+<td>4</td>
+<td>12.69</td>
+<td>−2.69</td>
+<td>−0.13</td>
+</tr>
+<tr>
+<td>11010011</td>
+<td>5</td>
+<td>14.45</td>
+<td>−4.45</td>
+<td>−0.22</td>
+</tr>
+<tr>
+<td>11111111</td>
+<td>5</td>
+<td>14.95</td>
+<td>−4.95</td>
+<td>−0.25</td>
+</tr>
+</tbody></table>
+<p>Every pattern would read correctly at d &#x3D; 0, because all errors are below 0.5 LSB. The errors only show up through the flip points and through noise. The two N&#x3D;5 rows differ by 0.5 DAC code. In this toy model that difference is pure measurement noise, since I made the chip depend on N only. On a real chip, a larger gap between them would point to IR drop or leakage from the extra AP rows.</p>
+<h3 id="Step-3-regress-the-error-against-the-known-N"><a href="#Step-3-regress-the-error-against-the-known-N" class="headerlink" title="Step 3: regress the error against the known N"></a>Step 3: regress the error against the known N</h3><p>The fit is <code>e = −1.853·N + 4.742</code> DAC codes. So the chip’s real step per match is 0.907 LSB (it should be 1.0), and its offset is +0.237 LSB. The error is positive at N&#x3D;0 and negative at N&#x3D;5, so a gain trim and an offset trim can both correct it.</p>
+<h3 id="Step-4-pick-the-codes"><a href="#Step-4-pick-the-codes" class="headerlink" title="Step 4: pick the codes"></a>Step 4: pick the codes</h3><p>The gain is 1&#x2F;0.907 &#x3D; 1.10, which is code 13. The offset is −0.237 LSB, which is code 3.</p>
+<p>A better way is to use the measured e values to predict the residual of every one of the 256 (gain, offset) codes offline:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">residual(A) = gain(G) · (N·L + e_measured + offset(O)) − N·L</span><br></pre></td></tr></table></figure>
+
+<p>You score each code by RMS residual. This needs no extra chip measurements, and it handles the gain-offset interaction automatically. The search also lands on <strong>gain 13, offset 3</strong>. Its predicted RMS residual is 0.025 LSB, against 0.167 LSB with no trim.</p>
+<h3 id="Step-5-validate-on-patterns-not-used-in-calibration"><a href="#Step-5-validate-on-patterns-not-used-in-calibration" class="headerlink" title="Step 5: validate on patterns not used in calibration"></a>Step 5: validate on patterns not used in calibration</h3><p>I loaded the trim into the simulated chip and ran 4000 random activation patterns, 20 reads each.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Wrong-code rate</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>No trim (8, 8)</td>
+<td>2.56%</td>
+</tr>
+<tr>
+<td>Chosen (13, 3)</td>
+<td>1.23%</td>
+</tr>
+<tr>
+<td>Oracle (best code using the hidden true chip)</td>
+<td>1.18%</td>
+</tr>
+</tbody></table>
+<p>The noiseless error by N went from +0.22…−0.23 LSB to within ±0.03 LSB:</p>
+<table>
+<thead>
+<tr>
+<th>N</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Before trim (LSB)</td>
+<td>+0.220</td>
+<td>+0.146</td>
+<td>+0.064</td>
+<td>−0.026</td>
+<td>−0.124</td>
+<td>−0.230</td>
+</tr>
+<tr>
+<td>After trim (LSB)</td>
+<td>−0.033</td>
+<td>−0.014</td>
+<td>−0.005</td>
+<td>−0.004</td>
+<td>−0.011</td>
+<td>−0.028</td>
+</tr>
+</tbody></table>
+<p>The remaining 1.2% is the noise floor. With σ &#x3D; 0.2 LSB, a perfectly centered chip still misreads when noise exceeds 0.5 LSB, which happens about 1.2% of the time. No trim removes that. The chosen code is within 0.05% of the oracle, which is the part trimming controls.</p>
+<h3 id="What-to-take-from-this"><a href="#What-to-take-from-this" class="headerlink" title="What to take from this"></a>What to take from this</h3><ul>
+<li>The trim code comes from <strong>flip points</strong>. Each flip point is a DAC code, and it is read from ADC codes by counting.</li>
+<li>Known weights give you N for free, so every pattern becomes a calibration point.</li>
+<li>After the flip points are measured, all 256 trim combinations can be scored offline. Only the validation needs the chip again.</li>
+<li>This only works if you know how a trim code changes gain and offset (2% and 0.05 LSB per code in my toy numbers). Get that mapping from your design or post-layout simulation.</li>
+<li>The toy chip depends on N only. A real chip also depends on which rows are active (IR drop), so use more calibration patterns of different shapes and compare the validation error across them.</li>
+</ul>
+<p>If you give me your real trim step sizes, the array’s N_max and a rough IR-drop curve, I can rerun this with your numbers.</p>
+<p>Trim example</p>
+<p>Code·PY</p>
+<p>how do you pick the codes, The gain is 1&#x2F;0.907 &#x3D; 1.10, which is code 13. The offset is −0.237 LSB, which is code 3. please make me understand this. I am not getting it.</p>
+<p>The pick is two steps: first work out <strong>what correction you need</strong> in real units, then look up <strong>which code produces it</strong>. The codes are just labels on a ruler.</p>
+<h3 id="Step-A-What-correction-do-we-need"><a href="#Step-A-What-correction-do-we-need" class="headerlink" title="Step A: What correction do we need?"></a>Step A: What correction do we need?</h3><p>The regression told us two facts about the chip:</p>
+<ul>
+<li>The chip’s step per match is <strong>0.907 LSB</strong>, but it should be 1.000.</li>
+<li>The chip adds an offset of <strong>+0.237 LSB</strong>, but it should add 0.</li>
+</ul>
+<p>To fix the step, multiply by a number that turns 0.907 into 1.000:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">0.907 × gain = 1.000   →   gain = 1 / 0.907 = 1.10</span><br></pre></td></tr></table></figure>
+
+<p>To fix the offset, add a number that cancels +0.237:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">+0.237 + correction = 0   →   correction = −0.237 LSB</span><br></pre></td></tr></table></figure>
+
+<p>At this point the corrections are in physical units (×1.10 and −0.237 LSB), not codes.</p>
+<h3 id="Step-B-Which-code-gives-that-correction"><a href="#Step-B-Which-code-gives-that-correction" class="headerlink" title="Step B: Which code gives that correction?"></a>Step B: Which code gives that correction?</h3><p>Your trim has 4 bits, so there are 16 codes (0 to 15). Code 8 is the middle and means “no change”. Each step away from 8 changes the setting by a fixed amount. I assumed 2% per gain code and 0.05 LSB per offset code. You get the real numbers from your design.</p>
+<table>
+<thead>
+<tr>
+<th>Gain code</th>
+<th>8</th>
+<th>9</th>
+<th>10</th>
+<th>11</th>
+<th>12</th>
+<th><strong>13</strong></th>
+<th>14</th>
+<th>15</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Multiplier</td>
+<td>1.00</td>
+<td>1.02</td>
+<td>1.04</td>
+<td>1.06</td>
+<td>1.08</td>
+<td><strong>1.10</strong></td>
+<td>1.12</td>
+<td>1.14</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Offset code</th>
+<th>8</th>
+<th>7</th>
+<th>6</th>
+<th>5</th>
+<th>4</th>
+<th><strong>3</strong></th>
+<th>2</th>
+<th>…</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Added offset (LSB)</td>
+<td>0</td>
+<td>−0.05</td>
+<td>−0.10</td>
+<td>−0.15</td>
+<td>−0.20</td>
+<td><strong>−0.25</strong></td>
+<td>−0.30</td>
+<td>…</td>
+</tr>
+</tbody></table>
+<p><strong>Gain:</strong> you need ×1.10, and code 13 gives exactly ×1.10.</p>
+<p><strong>Offset:</strong> you need −0.237 LSB, and the closest entry is code 3 at −0.25 LSB.</p>
+<p>As formulas, if you prefer not to read a table:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">gain code   = 8 + (1.1025 − 1) / 0.02   = 8 + 5.1  = 13.1  → round to 13</span><br><span class="line">offset code = 8 + (−0.237) / 0.05       = 8 − 4.7  =  3.3  → round to 3</span><br></pre></td></tr></table></figure>
+
+<p>The rounding means the correction is not perfect. Code 13 gives 1.10 instead of 1.1025, and code 3 gives −0.25 instead of −0.237. That is why the leftover error in the final table is about ±0.03 LSB and not exactly zero. A smaller trim step would shrink it further.</p>
+<h3 id="Check-that-it-worked"><a href="#Check-that-it-worked" class="headerlink" title="Check that it worked"></a>Check that it worked</h3><ul>
+<li><strong>Step per match:</strong> 0.907 × 1.10 &#x3D; 0.998, which is close to 1.000.</li>
+<li><strong>Offset:</strong> (+0.237 − 0.25) × 1.10 &#x3D; −0.014 LSB, which is close to 0. This matches the N&#x3D;1 result after trim (−0.014).</li>
+</ul>
+<h3 id="One-subtlety"><a href="#One-subtlety" class="headerlink" title="One subtlety"></a>One subtlety</h3><p>The offset is injected before the gain stage, so the gain also scales it. That is why I also ran the 256-code search. It tries every (gain, offset) pair and scores the leftover error, so it catches cases where rounding both codes separately lands slightly off. Here it picked the same codes (13, 3), so the quick formula was enough.</p>
+<p>Does the step between codes (2% and 0.05 LSB) match your hardware? If your DAC or PGA codes are not linear steps, the lookup table is where that goes, and I can redo the example with your real values.</p>
+<p>how do you choose the activation pattern based on the fixed weight pattern?</p>
+<h2 id="Choosing-activation-patterns-from-a-fixed-weight-pattern"><a href="#Choosing-activation-patterns-from-a-fixed-weight-pattern" class="headerlink" title="Choosing activation patterns from a fixed weight pattern"></a>Choosing activation patterns from a fixed weight pattern</h2><p><strong>The weights decide which rows can contribute, and the activation chooses which of those rows are on.</strong> So you build the patterns from the weight pattern, in this order.</p>
+<h3 id="Step-1-Split-the-rows-into-two-groups-using-the-weights"><a href="#Step-1-Split-the-rows-into-two-groups-using-the-weights" class="headerlink" title="Step 1: Split the rows into two groups using the weights"></a>Step 1: Split the rows into two groups using the weights</h3><p>Take the weights from the earlier example, <code>W = 1,1,0,1,0,0,1,1</code> (rows 0 to 7):</p>
+<ul>
+<li><strong>Matched rows</strong> (W&#x3D;1): rows 0, 1, 3, 6, 7. Activating one adds 1 to N.</li>
+<li><strong>Unmatched rows</strong> (W&#x3D;0): rows 2, 4, 5. Activating one adds nothing to N, but it still draws a little current (leakage, IR drop).</li>
+</ul>
+<p>So N_max &#x3D; 5. A pattern’s N can only be between 0 and 5, and which N values you can test is set by the weights.</p>
+<h3 id="Step-2-Choose-the-N-levels-you-want-to-test"><a href="#Step-2-Choose-the-N-levels-you-want-to-test" class="headerlink" title="Step 2: Choose the N levels you want to test"></a>Step 2: Choose the N levels you want to test</h3><p>The calibration fits a line, error vs N, and you need both its slope (gain) and intercept (offset). So:</p>
+<ul>
+<li>Include <strong>N &#x3D; 0</strong>, which isolates the offset.</li>
+<li>Include <strong>N &#x3D; N_max</strong>, which gives the longest lever arm for the slope.</li>
+<li>Spread the levels in between. Slope accuracy improves as the N values spread out, so don’t cluster them in the middle.</li>
+<li>Repeat the end levels (N&#x3D;1 and N&#x3D;5 twice in my example), because they matter most for the fit and for catching nonlinearity.</li>
+</ul>
+<p>For N_max &#x3D; 5, I used N &#x3D; 0, 1, 1, 2, 3, 4, 5, 5.</p>
+<h3 id="Step-3-Choose-which-rows-to-activate-for-each-N"><a href="#Step-3-Choose-which-rows-to-activate-for-each-N" class="headerlink" title="Step 3: Choose which rows to activate for each N"></a>Step 3: Choose which rows to activate for each N</h3><p>For each level, pick N rows from the matched set. These rules decide which ones:</p>
+<ol>
+<li><strong>Vary position.</strong> Use a row near the sense end for one N&#x3D;1 pattern and a far row for the other. Far rows see more IR drop, so this shows whether position matters.</li>
+<li><strong>Cover every row.</strong> Make sure each matched row is active in at least one pattern. This matters if you later fit per-row coefficients H_i.</li>
+<li><strong>Split the same N into low and high current.</strong> For the top level N&#x3D;5, one pattern turns on only the five matched rows (<code>11010011</code>), and the other turns on all eight (<code>11111111</code>). Both have N&#x3D;5. If their flip points differ, the difference is IR drop or leakage from the three unmatched rows, not gain.</li>
+</ol>
+<h3 id="Step-4-Check-that-the-set-covers-your-real-usage"><a href="#Step-4-Check-that-the-set-covers-your-real-usage" class="headerlink" title="Step 4: Check that the set covers your real usage"></a>Step 4: Check that the set covers your real usage</h3><p>Real activations are usually sparse, so the extremes are rare. If a random activation turns each row on with 50% probability, N follows a binomial distribution:</p>
+<table>
+<thead>
+<tr>
+<th>N</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Frequency</td>
+<td>3%</td>
+<td>16%</td>
+<td>31%</td>
+<td>31%</td>
+<td>16%</td>
+<td>3%</td>
+</tr>
+</tbody></table>
+<p>So the extremes (N&#x3D;0 and N&#x3D;5) are valuable for fitting the line, but they are rare in actual use. That’s why the final 256-code search should weight the residuals by how often each N occurs. Take most of your validation patterns from real data, and use the constructed ones only for the calibration fit.</p>
+<h3 id="If-the-activation-is-shared-across-several-columns"><a href="#If-the-activation-is-shared-across-several-columns" class="headerlink" title="If the activation is shared across several columns"></a>If the activation is shared across several columns</h3><p>In a typical array the activation drives the word lines, and every column sees the same activation but has its own weights. One pattern then gives a different N in each column. In that case:</p>
+<ol>
+<li>Generate a pool of candidate patterns (structured ones plus random ones).</li>
+<li>For each candidate, compute N for every column in software.</li>
+<li>Choose patterns greedily so that every column gets N values spread from 0 to its own N_max.</li>
+</ol>
+<p>A column with only two matched rows can never reach N&#x3D;5, so its top level is N&#x3D;2. Its trim is calibrated over its own range.</p>
+<h3 id="Summary"><a href="#Summary" class="headerlink" title="Summary"></a>Summary</h3><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Cover N &#x3D; 0 to N_max, repeat the ends</td>
+<td>Fit the slope and intercept</td>
+</tr>
+<tr>
+<td>Vary row position at the same N</td>
+<td>Reveal position-dependent IR drop</td>
+</tr>
+<tr>
+<td>Add unmatched rows at the same N</td>
+<td>Separate leakage and IR drop from gain</td>
+</tr>
+<tr>
+<td>Make every matched row appear at least once</td>
+<td>Needed for per-row terms</td>
+</tr>
+<tr>
+<td>Weight the final choice by the real N distribution</td>
+<td>Avoid over-fitting to rare extremes</td>
+</tr>
+</tbody></table>
+<p>Does your activation drive word lines shared by all columns, or can you set a different activation per column? That decides whether you design one pattern set or one set per column.</p>
+</div><div class="article-licensing box"><div class="licensing-title"><p>Trim code extraction for MRAM ACIM</p><p><a href="https://songchen.science/blog/zh-CN/posts/00d5ccfd/">https://songchen.science/blog/zh-CN/posts/00d5ccfd/</a></p></div><div class="licensing-meta level is-mobile"><div class="level-left"><div class="level-item is-narrow"><div><h6>作者</h6><p>Song Chen</p></div></div><div class="level-item is-narrow"><div><h6>发布于</h6><p>2027-11-11</p></div></div><div class="level-item is-narrow"><div><h6>更新于</h6><p>2026-12-09</p></div></div><div class="level-item is-narrow"><div><h6>许可协议</h6><p><a class="icons" rel="noopener" target="_blank" title="Creative Commons" href="https://creativecommons.org/"><i class="icon fab fa-creative-commons"></i></a><a class="icons" rel="noopener" target="_blank" title="Attribution" href="https://creativecommons.org/licenses/by/4.0/"><i class="icon fab fa-creative-commons-by"></i></a><a class="icons" rel="noopener" target="_blank" title="Noncommercial" href="https://creativecommons.org/licenses/by-nc/4.0/"><i class="icon fab fa-creative-commons-nc"></i></a></p></div></div></div></div></div><div class="article-tags is-size-7 mb-4"><span class="mr-2">#</span><a class="link-muted mr-2" rel="tag" href="/blog/zh-CN/tags/ACIM/">ACIM</a></div><div class="sharethis-inline-share-buttons"></div><script src="https://platform-api.sharethis.com/js/sharethis.js#property=652030ec7b301100121bcefa&amp;product=inline-share-buttons&amp;source=platform" defer></script></article></div><!--!--><div class="card"><div class="card-content"><h3 class="menu-label has-text-centered">喜欢这篇文章？打赏一下作者吧</h3><div class="buttons is-centered"><a class="button donate" href="https://afdian.net/a/chanson" target="_blank" rel="noopener" data-type="afdian"><span class="icon is-small"><i class="fas fa-charging-station"></i></span><span>爱发电</span></a><a class="button donate" data-type="alipay"><span class="icon is-small"><i class="fab fa-alipay"></i></span><span>支付宝</span><span class="qrcode"><img src="/blog/zh-CN/assets/img/alipay.png" alt="支付宝"></span></a><a class="button donate" href="https://www.buymeacoffee.com/kammichan0" target="_blank" rel="noopener" data-type="buymeacoffee"><span class="icon is-small"><i class="fas fa-coffee"></i></span><span>送我杯咖啡</span></a><a class="button donate" href="https://patreon.com/user?u=102892122" target="_blank" rel="noopener" data-type="patreon"><span class="icon is-small"><i class="fab fa-patreon"></i></span><span>Patreon</span></a><a class="button donate" data-type="paypal" onclick="document.getElementById(&#039;paypal-donate-form&#039;).submit()"><span class="icon is-small"><i class="fab fa-paypal"></i></span><span>Paypal</span></a><form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank" rel="noopener" id="paypal-donate-form"><input type="hidden" name="cmd" value="_donations"><input type="hidden" name="business" value="7SHJLQ8H659MU"><input type="hidden" name="currency_code" value="USD"></form><a class="button donate" data-type="wechat"><span class="icon is-small"><i class="fab fa-weixin"></i></span><span>微信</span><span class="qrcode"><img src="/blog/zh-CN/assets/img/wepay.png" alt="微信"></span></a></div></div></div><div class="card"><nav class="post-navigation mt-4 level is-mobile card-content"><div class="level-start"><a class="article-nav-prev level level-item link-muted" href="/blog/zh-CN/posts/ad116dd0/"><i class="level-item fas fa-chevron-left"></i><span class="level-item">Demonstration of transformer-based ALBERT model on a 14nm analog AI inference chip</span></a></div><div class="level-end"><a class="article-nav-next level level-item link-muted" href="/blog/zh-CN/posts/e1a04985/"><span class="level-item">模拟存内计算 (ACIM) 中的信噪失真比 (SNDR) 深度解析1</span><i class="level-item fas fa-chevron-right"></i></a></div></nav></div><div class="card"><div class="card-content"><h3 class="title is-5">评论</h3><div class="content twikoo" id="twikoo"></div><script src="https://cdn.jsdelivr.net/npm/twikoo@1.6.21/dist/twikoo.all.min.js"></script><script>twikoo.init({
+      envId: 'https://twikoodisqus.vercel.app',
+      onCommentLoaded: function () {
+        var commentContents = document.getElementsByClassName('tk-content');
+        for (var i = 0; i < commentContents.length; i++) {
+          var commentItem = commentContents[i];
+          var imgEls = commentItem.getElementsByTagName('img');
+          if (imgEls.length > 0) {
+            for (var j = 0; j < imgEls.length; j++) {
+              var imgEl = imgEls[j];
+              var aEl = document.createElement('a');
+              aEl.setAttribute('class', 'tk-lg-link');
+              aEl.setAttribute('href', imgEl.getAttribute('src'));
+              aEl.setAttribute('data-src', imgEl.getAttribute('src'));
+              aEl.appendChild(imgEl.cloneNode(false));
+              imgEl.parentNode.insertBefore(aEl, imgEl.nextSibling);
+              imgEl.remove();
+            }
+            if (typeof $.fn.lightGallery === 'function') {
+              $(commentItem).lightGallery({
+                selector: '.tk-lg-link'
+              });
+            }
+          }
+        }
+      }
+    });</script></div></div></div><style>.column.column-left,.column.column-right{display:none}</style><div class="column column-left is-4-tablet is-4-desktop is-3-widescreen  order-1"><div class="card widget" data-type="profile"><div class="card-content"><nav class="level"><div class="level-item has-text-centered flex-shrink-1"><div><figure class="image is-128x128 mx-auto mb-2"><img class="avatar is-rounded" src="https://www.gravatar.com/avatar/7525ea09384aeb09ec303671d7dca1bf?s=128" alt="Song Chen"></figure><p class="title is-size-4 is-block" style="line-height:inherit;">Song Chen</p><p class="is-size-6 is-block">Ph.D. Candiate at Université Paris Saclay &amp; Spin-Ion Technologies</p><p class="is-size-6 is-flex justify-content-center"><i class="fas fa-map-marker-alt mr-1"></i><span>Paris, France</span></p></div></div></nav><nav class="level is-mobile"><div class="level-item has-text-centered is-marginless"><div><p class="heading">文章</p><a href="/blog/zh-CN/archives"><p class="title">32</p></a></div></div><div class="level-item has-text-centered is-marginless"><div><p class="heading">分类</p><a href="/blog/zh-CN/categories"><p class="title">33</p></a></div></div><div class="level-item has-text-centered is-marginless"><div><p class="heading">标签</p><a href="/blog/zh-CN/tags"><p class="title">30</p></a></div></div></nav><div class="level"><a class="level-item button is-primary is-rounded" href="https://github.com/song-chen1" target="_blank" rel="noopener" id="widget-follow">Github Follow</a></div><div class="level is-mobile is-multiline"><a class="level-item button is-transparent is-marginless" target="_blank" rel="noopener" title="Github" href="https://github.com/song-chen1"><i class="fab fa-github"></i></a><a class="level-item button is-transparent is-marginless" target="_blank" rel="noopener" title="GoogleScholar" href="https://scholar.google.com/citations?user=sf-0AGoAAAAJ&amp;hl=de"><i class="fab fa-google-plus-square"></i></a><a class="level-item button is-transparent is-marginless" target="_blank" rel="noopener" title="Linkedin" href="https://www.linkedin.com/in/song-chen-3449b9278/"><i class="fab fa-linkedin"></i></a><a class="level-item button is-transparent is-marginless" target="_blank" rel="noopener" title="Mail" href="mailto:kammichan90@gmail.com"><i class="fa fa-envelope"></i></a><a class="level-item button is-transparent is-marginless" target="_blank" rel="noopener" title="RSS" href="/blog/zh-CN/atom.xml"><i class="fas fa-rss"></i></a></div></div></div><div class="card widget" data-type="archives"><div class="card-content"><div class="menu"><h3 class="menu-label">归档</h3><ul class="menu-list"><li><a class="level is-mobile" href="/blog/zh-CN/archives/2027/11/"><span class="level-start"><span class="level-item">十一月 2027</span></span><span class="level-end"><span class="level-item tag">3</span></span></a></li><li><a class="level is-mobile" href="/blog/zh-CN/archives/2026/11/"><span class="level-start"><span class="level-item">十一月 2026</span></span><span class="level-end"><span class="level-item tag">14</span></span></a></li><li><a class="level is-mobile" href="/blog/zh-CN/archives/2026/10/"><span class="level-start"><span class="level-item">十月 2026</span></span><span class="level-end"><span class="level-item tag">3</span></span></a></li><li><a class="level is-mobile" href="/blog/zh-CN/archives/2023/10/"><span class="level-start"><span class="level-item">十月 2023</span></span><span class="level-end"><span class="level-item tag">12</span></span></a></li></ul></div></div></div><div class="card widget" data-type="tags"><div class="card-content"><div class="menu"><h3 class="menu-label">标签</h3><div class="field is-grouped is-grouped-multiline"><div class="control"><a class="tags has-addons" href="/blog/zh-CN/tags/ACIM/"><span class="tag">ACIM</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/zh-CN/tags/AI-agents/"><span class="tag">AI-agents</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/zh-CN/tags/Agent-Skills/"><span class="tag">Agent Skills</span><span class="tag">14</span></a></div><div class="control"><a class="tags has-addons" href="/blog/zh-CN/tags/BERT/"><span class="tag">BERT</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/zh-CN/tags/Documentation/"><span class="tag">Documentation</span><span class="tag">3</span></a></div><div class="control"><a class="tags has-addons" href="/blog/zh-CN/tags/French/"><span class="tag">French</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/zh-CN/tags/Hexo/"><span class="tag">Hexo</span><span class="tag">3</span></a></div><div class="control"><a class="tags has-addons" href="/blog/zh-CN/tags/Hexo-plugins/"><span class="tag">Hexo plugins</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/zh-CN/tags/HuggingFace/"><span class="tag">HuggingFace</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/zh-CN/tags/Language/"><span class="tag">Language</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/zh-CN/tags/MachineLearning/"><span class="tag">MachineLearning</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/zh-CN/tags/NLP/"><span class="tag">NLP</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/zh-CN/tags/Obsidian/"><span class="tag">Obsidian</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/zh-CN/tags/PyTorch/"><span class="tag">PyTorch</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/zh-CN/tags/Pyenv/"><span class="tag">Pyenv</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/zh-CN/tags/Python/"><span class="tag">Python</span><span class="tag">3</span></a></div><div class="control"><a class="tags has-addons" href="/blog/zh-CN/tags/VoltAgent/"><span class="tag">VoltAgent</span><span class="tag">13</span></a></div><div class="control"><a class="tags has-addons" href="/blog/zh-CN/tags/computational-simulation/"><span class="tag">computational simulation</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/zh-CN/tags/condensed-matter-physics/"><span class="tag">condensed-matter physics</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/zh-CN/tags/data-science/"><span class="tag">data-science</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/zh-CN/tags/deep-learning/"><span class="tag">deep-learning</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/zh-CN/tags/encryptAsDiary/"><span class="tag">encryptAsDiary</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/zh-CN/tags/github/"><span class="tag">github</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/zh-CN/tags/literature/"><span class="tag">literature</span><span class="tag">2</span></a></div><div class="control"><a class="tags has-addons" href="/blog/zh-CN/tags/machine-learning/"><span class="tag">machine-learning</span><span class="tag">2</span></a></div><div class="control"><a class="tags has-addons" href="/blog/zh-CN/tags/python/"><span class="tag">python</span><span class="tag">3</span></a></div><div class="control"><a class="tags has-addons" href="/blog/zh-CN/tags/python-configuration/"><span class="tag">python_configuration</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/zh-CN/tags/python-editors/"><span class="tag">python_editors</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/zh-CN/tags/python-tools/"><span class="tag">python_tools</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/blog/zh-CN/tags/spintronics/"><span class="tag">spintronics</span><span class="tag">2</span></a></div></div></div></div></div><div class="card widget" data-type="subscribe-email"><div class="card-content"><div class="menu"><h3 class="menu-label">follow.it</h3><form action="https://api.follow.it/subscription-form/YnRDa2puUlErMTdqQ2Q4aDRrem93bHllemF6Y1ZMSW9hQSsrQ3NKTzRXSGRpTlRocW13MXM2UUw4YUFRdUFhUVRJTk1kaVFPWjc2MUQ1TTlLZ3hvcnhLNHJ2bE4yS3VzaTZ4eTliREZjZEk3UHRIWXBRbkxnN3FVUFczVm9TZDF8c2Z0em5PTnVFYks5TU15dUtPdW05czZIeEF4V0dvYnhQVnJtUGNUZEIxYz0=/8" method="post" target="_blank"><div class="field has-addons"><div class="control has-icons-left is-expanded"><input class="input" name="email" type="email" placeholder="Email"><span class="icon is-small is-left"><i class="fas fa-envelope"></i></span></div><div class="control"><input class="button" type="submit" value="订阅"></div></div></form></div></div></div><div class="column-right-shadow is-hidden-widescreen is-sticky"></div></div><div class="column column-right is-4-tablet is-4-desktop is-3-widescreen is-hidden-touch is-hidden-desktop-only order-3 is-sticky"><div class="card widget" id="toc" data-type="toc"><div class="card-content"><div class="menu"><h3 class="menu-label">目录</h3><ul class="menu-list"><li><a class="level is-mobile" href="#Getting-trim-codes-from-ADC-codes-only"><span class="level-left"><span class="level-item">1</span><span class="level-item">Getting trim codes from ADC codes only</span></span></a><ul class="menu-list"><li><a class="level is-mobile" href="#Model-my-reading-of-your-diagram"><span class="level-left"><span class="level-item">1.1</span><span class="level-item">Model (my reading of your diagram)</span></span></a></li><li><a class="level is-mobile" href="#Procedure-per-group-g"><span class="level-left"><span class="level-item">1.2</span><span class="level-item">Procedure per group g</span></span></a></li><li><a class="level is-mobile" href="#Getting-T-accurately"><span class="level-left"><span class="level-item">1.3</span><span class="level-item">Getting T accurately</span></span></a></li><li><a class="level is-mobile" href="#Caveats"><span class="level-left"><span class="level-item">1.4</span><span class="level-item">Caveats</span></span></a></li></ul></li><li><a class="level is-mobile" href="#Evaluating-the-8-pattern-trim-idea"><span class="level-left"><span class="level-item">2</span><span class="level-item">Evaluating the 8-pattern trim idea</span></span></a><ul class="menu-list"><li><a class="level is-mobile" href="#Making-it-work-with-ADC-codes-only"><span class="level-left"><span class="level-item">2.1</span><span class="level-item">Making it work with ADC codes only</span></span></a></li><li><a class="level is-mobile" href="#Suggested-8-patterns"><span class="level-left"><span class="level-item">2.2</span><span class="level-item">Suggested 8 patterns</span></span></a></li><li><a class="level is-mobile" href="#Risks-to-watch"><span class="level-left"><span class="level-item">2.3</span><span class="level-item">Risks to watch</span></span></a></li><li><a class="level is-mobile" href="#How-it-compares-with-my-earlier-method"><span class="level-left"><span class="level-item">2.4</span><span class="level-item">How it compares with my earlier method</span></span></a></li></ul></li><li><a class="level is-mobile" href="#What-T-1…T-8-mean"><span class="level-left"><span class="level-item">3</span><span class="level-item">What T_1…T_8 mean</span></span></a><ul class="menu-list"><li><a class="level is-mobile" href="#Step-1-the-ADC-has-8-decision-thresholds"><span class="level-left"><span class="level-item">3.1</span><span class="level-item">Step 1: the ADC has 8 decision thresholds</span></span></a></li><li><a class="level is-mobile" href="#Step-2-we-can’t-see-the-analog-voltage-so-we-move-it"><span class="level-left"><span class="level-item">3.2</span><span class="level-item">Step 2: we can’t see the analog voltage, so we move it</span></span></a></li><li><a class="level is-mobile" href="#Step-3-what-T-k-tells-you"><span class="level-left"><span class="level-item">3.3</span><span class="level-item">Step 3: what T_k tells you</span></span></a></li><li><a class="level is-mobile" href="#Example"><span class="level-left"><span class="level-item">3.4</span><span class="level-item">Example</span></span></a></li><li><a class="level is-mobile" href="#Practical-notes"><span class="level-left"><span class="level-item">3.5</span><span class="level-item">Practical notes</span></span></a></li></ul></li><li><a class="level is-mobile" href="#What-k-means"><span class="level-left"><span class="level-item">4</span><span class="level-item">What k means</span></span></a><ul class="menu-list"><li><a class="level is-mobile" href="#Why-k-−-0-5"><span class="level-left"><span class="level-item">4.1</span><span class="level-item">Why (k − 0.5)?</span></span></a></li><li><a class="level is-mobile" href="#What-k-is-not"><span class="level-left"><span class="level-item">4.2</span><span class="level-item">What k is not</span></span></a></li><li><a class="level is-mobile" href="#Quick-example"><span class="level-left"><span class="level-item">4.3</span><span class="level-item">Quick example</span></span></a></li></ul></li><li><a class="level is-mobile" href="#What-x-means"><span class="level-left"><span class="level-item">5</span><span class="level-item">What x means</span></span></a><ul class="menu-list"><li><a class="level is-mobile" href="#Where-it-sits-in-the-circuit"><span class="level-left"><span class="level-item">5.1</span><span class="level-item">Where it sits in the circuit</span></span></a></li><li><a class="level is-mobile" href="#What-x-is-made-of"><span class="level-left"><span class="level-item">5.2</span><span class="level-item">What x is made of</span></span></a></li><li><a class="level is-mobile" href="#Properties-of-x"><span class="level-left"><span class="level-item">5.3</span><span class="level-item">Properties of x</span></span></a></li><li><a class="level is-mobile" href="#Units"><span class="level-left"><span class="level-item">5.4</span><span class="level-item">Units</span></span></a></li><li><a class="level is-mobile" href="#Tiny-example"><span class="level-left"><span class="level-item">5.5</span><span class="level-item">Tiny example</span></span></a></li></ul></li><li><a class="level is-mobile" href="#Trim-codes-when-the-weights-are-known-and-fixed"><span class="level-left"><span class="level-item">6</span><span class="level-item">Trim codes when the weights are known and fixed</span></span></a><ul class="menu-list"><li><a class="level is-mobile" href="#What-changes-compared-with-before"><span class="level-left"><span class="level-item">6.1</span><span class="level-item">What changes compared with before</span></span></a></li><li><a class="level is-mobile" href="#Why-you-still-need-a-sweep"><span class="level-left"><span class="level-item">6.2</span><span class="level-item">Why you still need a sweep</span></span></a></li><li><a class="level is-mobile" href="#Procedure-per-group-g-and-per-column-if-the-trim-is-per-column"><span class="level-left"><span class="level-item">6.3</span><span class="level-item">Procedure per group g (and per column if the trim is per column)</span></span></a></li><li><a class="level is-mobile" href="#Cheaper-alternative-direct-search"><span class="level-left"><span class="level-item">6.4</span><span class="level-item">Cheaper alternative: direct search</span></span></a></li><li><a class="level is-mobile" href="#Caveats-1"><span class="level-left"><span class="level-item">6.5</span><span class="level-item">Caveats</span></span></a></li></ul></li><li><a class="level is-mobile" href="#Worked-example-one-group-one-column-fixed-weights"><span class="level-left"><span class="level-item">7</span><span class="level-item">Worked example: one group, one column, fixed weights</span></span></a><ul class="menu-list"><li><a class="level is-mobile" href="#Setup"><span class="level-left"><span class="level-item">7.1</span><span class="level-item">Setup</span></span></a></li><li><a class="level is-mobile" href="#Step-1-choose-8-patterns-and-compute-N-in-software"><span class="level-left"><span class="level-item">7.2</span><span class="level-item">Step 1: choose 8 patterns and compute N in software</span></span></a></li><li><a class="level is-mobile" href="#Step-2-measure-one-flip-point-per-pattern"><span class="level-left"><span class="level-item">7.3</span><span class="level-item">Step 2: measure one flip point per pattern</span></span></a></li><li><a class="level is-mobile" href="#Step-3-regress-the-error-against-the-known-N"><span class="level-left"><span class="level-item">7.4</span><span class="level-item">Step 3: regress the error against the known N</span></span></a></li><li><a class="level is-mobile" href="#Step-4-pick-the-codes"><span class="level-left"><span class="level-item">7.5</span><span class="level-item">Step 4: pick the codes</span></span></a></li><li><a class="level is-mobile" href="#Step-5-validate-on-patterns-not-used-in-calibration"><span class="level-left"><span class="level-item">7.6</span><span class="level-item">Step 5: validate on patterns not used in calibration</span></span></a></li><li><a class="level is-mobile" href="#What-to-take-from-this"><span class="level-left"><span class="level-item">7.7</span><span class="level-item">What to take from this</span></span></a></li><li><a class="level is-mobile" href="#Step-A-What-correction-do-we-need"><span class="level-left"><span class="level-item">7.8</span><span class="level-item">Step A: What correction do we need?</span></span></a></li><li><a class="level is-mobile" href="#Step-B-Which-code-gives-that-correction"><span class="level-left"><span class="level-item">7.9</span><span class="level-item">Step B: Which code gives that correction?</span></span></a></li><li><a class="level is-mobile" href="#Check-that-it-worked"><span class="level-left"><span class="level-item">7.10</span><span class="level-item">Check that it worked</span></span></a></li><li><a class="level is-mobile" href="#One-subtlety"><span class="level-left"><span class="level-item">7.11</span><span class="level-item">One subtlety</span></span></a></li></ul></li><li><a class="level is-mobile" href="#Choosing-activation-patterns-from-a-fixed-weight-pattern"><span class="level-left"><span class="level-item">8</span><span class="level-item">Choosing activation patterns from a fixed weight pattern</span></span></a><ul class="menu-list"><li><a class="level is-mobile" href="#Step-1-Split-the-rows-into-two-groups-using-the-weights"><span class="level-left"><span class="level-item">8.1</span><span class="level-item">Step 1: Split the rows into two groups using the weights</span></span></a></li><li><a class="level is-mobile" href="#Step-2-Choose-the-N-levels-you-want-to-test"><span class="level-left"><span class="level-item">8.2</span><span class="level-item">Step 2: Choose the N levels you want to test</span></span></a></li><li><a class="level is-mobile" href="#Step-3-Choose-which-rows-to-activate-for-each-N"><span class="level-left"><span class="level-item">8.3</span><span class="level-item">Step 3: Choose which rows to activate for each N</span></span></a></li><li><a class="level is-mobile" href="#Step-4-Check-that-the-set-covers-your-real-usage"><span class="level-left"><span class="level-item">8.4</span><span class="level-item">Step 4: Check that the set covers your real usage</span></span></a></li><li><a class="level is-mobile" href="#If-the-activation-is-shared-across-several-columns"><span class="level-left"><span class="level-item">8.5</span><span class="level-item">If the activation is shared across several columns</span></span></a></li><li><a class="level is-mobile" href="#Summary"><span class="level-left"><span class="level-item">8.6</span><span class="level-item">Summary</span></span></a></li></ul></li></ul></div></div><style>#toc .menu-list > li > a.is-active + .menu-list { display: block; }#toc .menu-list > li > a + .menu-list { display: none; }</style><script src="/blog/zh-CN/js/toc.js" defer></script></div><div class="card widget" data-type="recent-posts"><div class="card-content"><h3 class="menu-label">最新文章</h3><article class="media"><div class="media-content"><p class="date"><time dateTime="2027-11-10T16:00:00.000Z">2027-11-11</time></p><p class="title"><a href="/blog/zh-CN/posts/ad116dd0/">Demonstration of transformer-based ALBERT model on a 14nm analog AI inference chip</a></p><p class="categories"><a href="/blog/zh-CN/categories/ACIM/">ACIM</a></p></div></article><article class="media"><div class="media-content"><p class="date"><time dateTime="2027-11-10T16:00:00.000Z">2027-11-11</time></p><p class="title"><a href="/blog/zh-CN/posts/00d5ccfd/">Trim code extraction for MRAM ACIM</a></p><p class="categories"><a href="/blog/zh-CN/categories/ACIM/">ACIM</a></p></div></article><article class="media"><div class="media-content"><p class="date"><time dateTime="2027-11-10T16:00:00.000Z">2027-11-11</time></p><p class="title"><a href="/blog/zh-CN/posts/e1a04985/">模拟存内计算 (ACIM) 中的信噪失真比 (SNDR) 深度解析1</a></p><p class="categories"><a href="/blog/zh-CN/categories/ACIM/">ACIM</a></p></div></article><article class="media"><div class="media-content"><p class="date"><time dateTime="2026-11-11T07:42:20.000Z">2026-11-11</time></p><p class="title"><a href="/blog/zh-CN/posts/431eed1c/">Scientific Agent Skills：科研智能体技能库 (转载)</a></p><p class="categories"><a href="/blog/zh-CN/categories/Agent-Skills/">Agent Skills</a> / <a href="/blog/zh-CN/categories/Agent-Skills/%E7%A0%94%E7%A9%B6%E4%B8%8E%E5%AD%A6%E4%B9%A0/">研究与学习</a></p></div></article><article class="media"><div class="media-content"><p class="date"><time dateTime="2026-11-02T04:00:00.000Z">2026-11-02</time></p><p class="title"><a href="/blog/zh-CN/agent-skills/cloud/">云与运维 | Agent Skills</a></p><p class="categories"><a href="/blog/zh-CN/categories/Agent-Skills/">Agent Skills</a> / <a href="/blog/zh-CN/categories/Agent-Skills/%E4%BA%91%E4%B8%8E%E8%BF%90%E7%BB%B4/">云与运维</a></p></div></article></div></div><div class="card widget" id="twikoo-new"><div class="card-content"><div class="menu"><h3 class="menu-label">最新评论</h3><script>window.twikooEnvId = 'https://twikoodisqus.vercel.app';</script><div class="twikoo-new-container"></div></div></div></div></div><style>.column.column-left,.column.column-right{display:block}</style></div></div></section><footer class="footer"><div class="container"><div class="level"><div class="level-start"><a class="footer-logo is-block mb-2" href="/blog/zh-CN/"><img class="logo-img" src="/blog/zh-CN/images/logo.png" alt="Project Geeker" height="28"><img class="logo-img-dark" src="/blog/zh-CN/images/logo-dark.png" alt="Project Geeker" height="28"></a><p class="is-size-7"><span>&copy; 2026 Song Chen</span>  网站最终解释权归 <a href="https://songchen.science" target="_blank" rel="noopener">Song</a><br><span id="busuanzi_container_site_uv">共<span id="busuanzi_value_site_uv">0</span>个访客</span></p><p class="is-size-7">© 2023</p></div><div class="level-end"><div class="field has-addons"><p class="control"><a class="button is-transparent is-large" target="_blank" rel="noopener" title="Creative Commons" href="https://creativecommons.org/"><i class="fab fa-creative-commons"></i></a></p><p class="control"><a class="button is-transparent is-large" target="_blank" rel="noopener" title="Attribution 4.0 International" href="https://creativecommons.org/licenses/by/4.0/"><i class="fab fa-creative-commons-by"></i></a></p><p class="control"><a class="button is-transparent is-large" target="_blank" rel="noopener" title="Download on GitHub" href="https://github.com/song-chen1"><i class="fab fa-github"></i></a></p></div></div></div></div></footer><script src="https://cdn.jsdelivr.net/npm/jquery@3.3.1/dist/jquery.min.js"></script><script src="https://cdn.jsdelivr.net/npm/moment@2.22.2/min/moment-with-locales.min.js"></script><script src="https://cdn.jsdelivr.net/npm/twikoo@1.6.21/dist/twikoo.all.min.js"></script><script src="https://cdn.jsdelivr.net/npm/clipboard@2.0.4/dist/clipboard.min.js" defer></script><script>moment.locale("zh-cn");</script><script>var IcarusThemeSettings = {
+            article: {
+                highlight: {
+                    clipboard: true,
+                    fold: 'unfolded'
+                }
+            }
+        };</script><script src="/blog/zh-CN/js/column.js"></script><script src="/blog/zh-CN/js/animation.js"></script><a id="back-to-top" title="回到顶端" href="javascript:;"><i class="fas fa-chevron-up"></i></a><script src="/blog/zh-CN/js/back_to_top.js" defer></script><!--!--><!--!--><!--!--><script src="/blog/zh-CN/js/main.js" defer></script><div class="searchbox"><div class="searchbox-container"><div class="searchbox-header"><div class="searchbox-input-container"><input class="searchbox-input" type="text" placeholder="想要查找什么..."></div><div class="searchbox-pinyin"><label class="checkbox"><input id="search-by-pinyin" type="checkbox" checked="checked"><span> Pinyin search</span></label></div><a class="searchbox-close" href="javascript:;">×</a></div><div class="searchbox-body"></div></div></div><script src="/js/imaegoo/pinyin.js" defer></script><script src="/blog/zh-CN/js/insight.js" defer></script><script>document.addEventListener('DOMContentLoaded', function () {
+            loadInsight({"contentUrl":"/blog/zh-CN/content.json"}, {"hint":"想要查找什么...","untitled":"(无标题)","posts":"文章","pages":"页面","categories":"分类","tags":"标签"});
+        });</script><script type="text/javascript" src="/js/imaegoo/imaegoo.js"></script><script type="text/javascript" src="/js/imaegoo/universe.js"></script></body></html>
