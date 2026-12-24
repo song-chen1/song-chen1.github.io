@@ -38,6 +38,25 @@
   </entry>
   
   <entry>
+    <title>Trim code extraction for MRAM ACIM</title>
+    <link href="https://songchen.science/blog/zh-CN/posts/00d5ccfd/"/>
+    <id>https://songchen.science/blog/zh-CN/posts/00d5ccfd/</id>
+    <published>2027-11-10T16:00:00.000Z</published>
+    <updated>2026-12-09T02:00:06.791Z</updated>
+    
+    
+    <summary type="html"># 模拟存内计算 (ACIM) 中的信噪失真比 (SNDR) 深度解析</summary>
+    
+    
+    
+    <category term="ACIM" scheme="https://songchen.science/blog/zh-CN/categories/ACIM/"/>
+    
+    
+    <category term="ACIM" scheme="https://songchen.science/blog/zh-CN/tags/ACIM/"/>
+    
+  </entry>
+  
+  <entry>
     <title>模拟存内计算 (ACIM) 中的信噪失真比 (SNDR) 深度解析1</title>
     <link href="https://songchen.science/blog/zh-CN/posts/e1a04985/"/>
     <id>https://songchen.science/blog/zh-CN/posts/e1a04985/</id>
@@ -59,21 +78,21 @@
   </entry>
   
   <entry>
-    <title>Trim code extraction for MRAM ACIM</title>
-    <link href="https://songchen.science/blog/zh-CN/posts/00d5ccfd/"/>
-    <id>https://songchen.science/blog/zh-CN/posts/00d5ccfd/</id>
-    <published>2027-11-10T16:00:00.000Z</published>
-    <updated>2026-12-09T02:00:06.791Z</updated>
+    <title>Fundamentals in Radiation-Tolerant MRAM System</title>
+    <link href="https://songchen.science/blog/zh-CN/posts/0290bf6e/"/>
+    <id>https://songchen.science/blog/zh-CN/posts/0290bf6e/</id>
+    <published>2026-12-21T16:00:00.000Z</published>
+    <updated>2026-12-24T02:00:05.805Z</updated>
     
     
-    <summary type="html"># 模拟存内计算 (ACIM) 中的信噪失真比 (SNDR) 深度解析</summary>
+    <summary type="html">**软磁上盖**与**基板内置软磁层**属于封装级（Package-Level）被动磁屏蔽方案，其核心物理原理并非像静电屏蔽那样“阻断”场线，而是利用高磁导率材料的**磁通分流效应（Magnetic Flux Shunting / 磁路旁路）**，在芯片上下两侧构建低磁阻通道，引导外部杂散磁力线绕过中间的硅裸片（如对磁场敏感的 STT-MRAM 存储阵列）。</summary>
     
     
     
-    <category term="ACIM" scheme="https://songchen.science/blog/zh-CN/categories/ACIM/"/>
+    <category term="Radiation-tolerant MRAM System" scheme="https://songchen.science/blog/zh-CN/categories/Radiation-tolerant-MRAM-System/"/>
     
     
-    <category term="ACIM" scheme="https://songchen.science/blog/zh-CN/tags/ACIM/"/>
+    <category term="Radiation_tolerant_MRAM" scheme="https://songchen.science/blog/zh-CN/tags/Radiation-tolerant-MRAM/"/>
     
   </entry>
   
@@ -144,6 +163,35 @@
   </entry>
   
   <entry>
+    <title>人工智能与数据 | Agent Skills</title>
+    <link href="https://songchen.science/blog/zh-CN/agent-skills/ai_data/"/>
+    <id>https://songchen.science/blog/zh-CN/agent-skills/ai_data/</id>
+    <published>2026-11-02T04:00:00.000Z</published>
+    <updated>2026-11-02T04:00:00.000Z</updated>
+    
+    
+      
+      
+        
+        
+    <summary type="html">&lt;h1 id=&quot;人工智能与数据&quot;&gt;&lt;a href=&quot;#人工智能与数据&quot; class=&quot;headerlink&quot;</summary>
+        
+      
+    
+    
+    
+    <category term="Agent Skills" scheme="https://songchen.science/blog/zh-CN/categories/Agent-Skills/"/>
+    
+    <category term="人工智能与数据" scheme="https://songchen.science/blog/zh-CN/categories/Agent-Skills/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E4%B8%8E%E6%95%B0%E6%8D%AE/"/>
+    
+    
+    <category term="Agent Skills" scheme="https://songchen.science/blog/zh-CN/tags/Agent-Skills/"/>
+    
+    <category term="VoltAgent" scheme="https://songchen.science/blog/zh-CN/tags/VoltAgent/"/>
+    
+  </entry>
+  
+  <entry>
     <title>商业与财务 | Agent Skills</title>
     <link href="https://songchen.science/blog/zh-CN/agent-skills/business/"/>
     <id>https://songchen.science/blog/zh-CN/agent-skills/business/</id>
@@ -164,6 +212,36 @@
     <category term="Agent Skills" scheme="https://songchen.science/blog/zh-CN/categories/Agent-Skills/"/>
     
     <category term="商业与财务" scheme="https://songchen.science/blog/zh-CN/categories/Agent-Skills/%E5%95%86%E4%B8%9A%E4%B8%8E%E8%B4%A2%E5%8A%A1/"/>
+    
+    
+    <category term="Agent Skills" scheme="https://songchen.science/blog/zh-CN/tags/Agent-Skills/"/>
+    
+    <category term="VoltAgent" scheme="https://songchen.science/blog/zh-CN/tags/VoltAgent/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>云与运维 | Agent Skills</title>
+    <link href="https://songchen.science/blog/zh-CN/agent-skills/cloud/"/>
+    <id>https://songchen.science/blog/zh-CN/agent-skills/cloud/</id>
+    <published>2026-11-02T04:00:00.000Z</published>
+    <updated>2026-11-02T04:00:00.000Z</updated>
+    
+    
+      
+      
+        
+        
+    <summary type="html">&lt;h1 id=&quot;云与运维&quot;&gt;&lt;a href=&quot;#云与运维&quot; class=&quot;headerlink&quot; title=&quot;云与运维&quot;&gt;&lt;/a&gt;云与运维&lt;/h1&gt;&lt;p&gt;云与运维类技能聚焦部署、基础设施、可观测性、可靠性和云服务配置。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;目录快照：2026 年</summary>
+        
+      
+    
+    
+    
+    <category term="Agent Skills" scheme="https://songchen.science/blog/zh-CN/categories/Agent-Skills/"/>
+    
+    <category term="云与运维" scheme="https://songchen.science/blog/zh-CN/categories/Agent-Skills/%E4%BA%91%E4%B8%8E%E8%BF%90%E7%BB%B4/"/>
     
     
     <category term="Agent Skills" scheme="https://songchen.science/blog/zh-CN/tags/Agent-Skills/"/>
@@ -232,64 +310,6 @@
   </entry>
   
   <entry>
-    <title>人工智能与数据 | Agent Skills</title>
-    <link href="https://songchen.science/blog/zh-CN/agent-skills/ai_data/"/>
-    <id>https://songchen.science/blog/zh-CN/agent-skills/ai_data/</id>
-    <published>2026-11-02T04:00:00.000Z</published>
-    <updated>2026-11-02T04:00:00.000Z</updated>
-    
-    
-      
-      
-        
-        
-    <summary type="html">&lt;h1 id=&quot;人工智能与数据&quot;&gt;&lt;a href=&quot;#人工智能与数据&quot; class=&quot;headerlink&quot;</summary>
-        
-      
-    
-    
-    
-    <category term="Agent Skills" scheme="https://songchen.science/blog/zh-CN/categories/Agent-Skills/"/>
-    
-    <category term="人工智能与数据" scheme="https://songchen.science/blog/zh-CN/categories/Agent-Skills/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E4%B8%8E%E6%95%B0%E6%8D%AE/"/>
-    
-    
-    <category term="Agent Skills" scheme="https://songchen.science/blog/zh-CN/tags/Agent-Skills/"/>
-    
-    <category term="VoltAgent" scheme="https://songchen.science/blog/zh-CN/tags/VoltAgent/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>智能体工具与自动化 | Agent Skills</title>
-    <link href="https://songchen.science/blog/zh-CN/agent-skills/automation/"/>
-    <id>https://songchen.science/blog/zh-CN/agent-skills/automation/</id>
-    <published>2026-11-02T04:00:00.000Z</published>
-    <updated>2026-11-02T04:00:00.000Z</updated>
-    
-    
-      
-      
-        
-        
-    <summary type="html">&lt;h1 id=&quot;智能体工具与自动化&quot;&gt;&lt;a href=&quot;#智能体工具与自动化&quot; class=&quot;headerlink&quot;</summary>
-        
-      
-    
-    
-    
-    <category term="Agent Skills" scheme="https://songchen.science/blog/zh-CN/categories/Agent-Skills/"/>
-    
-    <category term="智能体工具与自动化" scheme="https://songchen.science/blog/zh-CN/categories/Agent-Skills/%E6%99%BA%E8%83%BD%E4%BD%93%E5%B7%A5%E5%85%B7%E4%B8%8E%E8%87%AA%E5%8A%A8%E5%8C%96/"/>
-    
-    
-    <category term="Agent Skills" scheme="https://songchen.science/blog/zh-CN/tags/Agent-Skills/"/>
-    
-    <category term="VoltAgent" scheme="https://songchen.science/blog/zh-CN/tags/VoltAgent/"/>
-    
-  </entry>
-  
-  <entry>
     <title>效率与协作 | Agent Skills</title>
     <link href="https://songchen.science/blog/zh-CN/agent-skills/productivity/"/>
     <id>https://songchen.science/blog/zh-CN/agent-skills/productivity/</id>
@@ -311,36 +331,6 @@
     <category term="Agent Skills" scheme="https://songchen.science/blog/zh-CN/categories/Agent-Skills/"/>
     
     <category term="效率与协作" scheme="https://songchen.science/blog/zh-CN/categories/Agent-Skills/%E6%95%88%E7%8E%87%E4%B8%8E%E5%8D%8F%E4%BD%9C/"/>
-    
-    
-    <category term="Agent Skills" scheme="https://songchen.science/blog/zh-CN/tags/Agent-Skills/"/>
-    
-    <category term="VoltAgent" scheme="https://songchen.science/blog/zh-CN/tags/VoltAgent/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>云与运维 | Agent Skills</title>
-    <link href="https://songchen.science/blog/zh-CN/agent-skills/cloud/"/>
-    <id>https://songchen.science/blog/zh-CN/agent-skills/cloud/</id>
-    <published>2026-11-02T04:00:00.000Z</published>
-    <updated>2026-11-02T04:00:00.000Z</updated>
-    
-    
-      
-      
-        
-        
-    <summary type="html">&lt;h1 id=&quot;云与运维&quot;&gt;&lt;a href=&quot;#云与运维&quot; class=&quot;headerlink&quot; title=&quot;云与运维&quot;&gt;&lt;/a&gt;云与运维&lt;/h1&gt;&lt;p&gt;云与运维类技能聚焦部署、基础设施、可观测性、可靠性和云服务配置。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;目录快照：2026 年</summary>
-        
-      
-    
-    
-    
-    <category term="Agent Skills" scheme="https://songchen.science/blog/zh-CN/categories/Agent-Skills/"/>
-    
-    <category term="云与运维" scheme="https://songchen.science/blog/zh-CN/categories/Agent-Skills/%E4%BA%91%E4%B8%8E%E8%BF%90%E7%BB%B4/"/>
     
     
     <category term="Agent Skills" scheme="https://songchen.science/blog/zh-CN/tags/Agent-Skills/"/>
@@ -408,6 +398,64 @@
   </entry>
   
   <entry>
+    <title>安全与隐私 | Agent Skills</title>
+    <link href="https://songchen.science/blog/zh-CN/agent-skills/security/"/>
+    <id>https://songchen.science/blog/zh-CN/agent-skills/security/</id>
+    <published>2026-11-02T04:00:00.000Z</published>
+    <updated>2026-11-02T04:00:00.000Z</updated>
+    
+    
+      
+      
+        
+        
+    <summary type="html">&lt;h1 id=&quot;安全与隐私&quot;&gt;&lt;a href=&quot;#安全与隐私&quot; class=&quot;headerlink&quot;</summary>
+        
+      
+    
+    
+    
+    <category term="Agent Skills" scheme="https://songchen.science/blog/zh-CN/categories/Agent-Skills/"/>
+    
+    <category term="安全与隐私" scheme="https://songchen.science/blog/zh-CN/categories/Agent-Skills/%E5%AE%89%E5%85%A8%E4%B8%8E%E9%9A%90%E7%A7%81/"/>
+    
+    
+    <category term="Agent Skills" scheme="https://songchen.science/blog/zh-CN/tags/Agent-Skills/"/>
+    
+    <category term="VoltAgent" scheme="https://songchen.science/blog/zh-CN/tags/VoltAgent/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>智能体工具与自动化 | Agent Skills</title>
+    <link href="https://songchen.science/blog/zh-CN/agent-skills/automation/"/>
+    <id>https://songchen.science/blog/zh-CN/agent-skills/automation/</id>
+    <published>2026-11-02T04:00:00.000Z</published>
+    <updated>2026-11-02T04:00:00.000Z</updated>
+    
+    
+      
+      
+        
+        
+    <summary type="html">&lt;h1 id=&quot;智能体工具与自动化&quot;&gt;&lt;a href=&quot;#智能体工具与自动化&quot; class=&quot;headerlink&quot;</summary>
+        
+      
+    
+    
+    
+    <category term="Agent Skills" scheme="https://songchen.science/blog/zh-CN/categories/Agent-Skills/"/>
+    
+    <category term="智能体工具与自动化" scheme="https://songchen.science/blog/zh-CN/categories/Agent-Skills/%E6%99%BA%E8%83%BD%E4%BD%93%E5%B7%A5%E5%85%B7%E4%B8%8E%E8%87%AA%E5%8A%A8%E5%8C%96/"/>
+    
+    
+    <category term="Agent Skills" scheme="https://songchen.science/blog/zh-CN/tags/Agent-Skills/"/>
+    
+    <category term="VoltAgent" scheme="https://songchen.science/blog/zh-CN/tags/VoltAgent/"/>
+    
+  </entry>
+  
+  <entry>
     <title>软件开发 | Agent Skills</title>
     <link href="https://songchen.science/blog/zh-CN/agent-skills/software/"/>
     <id>https://songchen.science/blog/zh-CN/agent-skills/software/</id>
@@ -438,9 +486,9 @@
   </entry>
   
   <entry>
-    <title>安全与隐私 | Agent Skills</title>
-    <link href="https://songchen.science/blog/zh-CN/agent-skills/security/"/>
-    <id>https://songchen.science/blog/zh-CN/agent-skills/security/</id>
+    <title>测试与质量 | Agent Skills</title>
+    <link href="https://songchen.science/blog/zh-CN/agent-skills/testing/"/>
+    <id>https://songchen.science/blog/zh-CN/agent-skills/testing/</id>
     <published>2026-11-02T04:00:00.000Z</published>
     <updated>2026-11-02T04:00:00.000Z</updated>
     
@@ -449,7 +497,7 @@
       
         
         
-    <summary type="html">&lt;h1 id=&quot;安全与隐私&quot;&gt;&lt;a href=&quot;#安全与隐私&quot; class=&quot;headerlink&quot;</summary>
+    <summary type="html">&lt;h1 id=&quot;测试与质量&quot;&gt;&lt;a href=&quot;#测试与质量&quot; class=&quot;headerlink&quot;</summary>
         
       
     
@@ -457,7 +505,7 @@
     
     <category term="Agent Skills" scheme="https://songchen.science/blog/zh-CN/categories/Agent-Skills/"/>
     
-    <category term="安全与隐私" scheme="https://songchen.science/blog/zh-CN/categories/Agent-Skills/%E5%AE%89%E5%85%A8%E4%B8%8E%E9%9A%90%E7%A7%81/"/>
+    <category term="测试与质量" scheme="https://songchen.science/blog/zh-CN/categories/Agent-Skills/%E6%B5%8B%E8%AF%95%E4%B8%8E%E8%B4%A8%E9%87%8F/"/>
     
     
     <category term="Agent Skills" scheme="https://songchen.science/blog/zh-CN/tags/Agent-Skills/"/>
@@ -497,35 +545,6 @@
   </entry>
   
   <entry>
-    <title>测试与质量 | Agent Skills</title>
-    <link href="https://songchen.science/blog/zh-CN/agent-skills/testing/"/>
-    <id>https://songchen.science/blog/zh-CN/agent-skills/testing/</id>
-    <published>2026-11-02T04:00:00.000Z</published>
-    <updated>2026-11-02T04:00:00.000Z</updated>
-    
-    
-      
-      
-        
-        
-    <summary type="html">&lt;h1 id=&quot;测试与质量&quot;&gt;&lt;a href=&quot;#测试与质量&quot; class=&quot;headerlink&quot;</summary>
-        
-      
-    
-    
-    
-    <category term="Agent Skills" scheme="https://songchen.science/blog/zh-CN/categories/Agent-Skills/"/>
-    
-    <category term="测试与质量" scheme="https://songchen.science/blog/zh-CN/categories/Agent-Skills/%E6%B5%8B%E8%AF%95%E4%B8%8E%E8%B4%A8%E9%87%8F/"/>
-    
-    
-    <category term="Agent Skills" scheme="https://songchen.science/blog/zh-CN/tags/Agent-Skills/"/>
-    
-    <category term="VoltAgent" scheme="https://songchen.science/blog/zh-CN/tags/VoltAgent/"/>
-    
-  </entry>
-  
-  <entry>
     <title>Lecture 0: Introduction of Machine Learning_机器学习导论：从人工智能到学习地图的全景解析</title>
     <link href="https://songchen.science/blog/zh-CN/posts/22a2dfd9/"/>
     <id>https://songchen.science/blog/zh-CN/posts/22a2dfd9/</id>
@@ -541,29 +560,6 @@
     
     
     <category term="MachineLearning" scheme="https://songchen.science/blog/zh-CN/tags/MachineLearning/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>从零开始发布一篇博客：完整步骤指南</title>
-    <link href="https://songchen.science/blog/zh-CN/posts/8b9ae1c0/"/>
-    <id>https://songchen.science/blog/zh-CN/posts/8b9ae1c0/</id>
-    <published>2026-10-23T03:30:11.000Z</published>
-    <updated>2026-10-24T13:24:35.888Z</updated>
-    
-    
-    <summary type="html">&lt;p&gt;本博客使用 &lt;a href=&quot;https://hexo.io/&quot;&gt;Hexo&lt;/a&gt; 8 和 Icarus 主题搭建，分为英文和中文两个站点。本文按顺序列出从一篇空白文章到正式上线的每一步，所有命令都对应本博客的实际环境。&lt;/p&gt;</summary>
-    
-    
-    
-    <category term="Documentation" scheme="https://songchen.science/blog/zh-CN/categories/Documentation/"/>
-    
-    <category term="Hexo" scheme="https://songchen.science/blog/zh-CN/categories/Documentation/Hexo/"/>
-    
-    
-    <category term="Hexo" scheme="https://songchen.science/blog/zh-CN/tags/Hexo/"/>
-    
-    <category term="Documentation" scheme="https://songchen.science/blog/zh-CN/tags/Documentation/"/>
     
   </entry>
   
